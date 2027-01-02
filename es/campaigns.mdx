@@ -1,0 +1,525 @@
+---
+title: "Campañas y fuentes"
+description: "La unidad de tráfico en BotFlow: fuentes Facebook Ads, Telegram y enlace de invitación, el asistente de creación, los enlaces de tracking, los estados y el tráfico orgánico."
+icon: "bullhorn"
+---
+
+Una campaña es la unidad de tráfico. Tiene su propio enlace de tracking, su propia fuente, su propio embudo y sus propias
+estadísticas. Una campaña está vinculada a un bot: allí llegan todos los suscriptores que entran por su enlace. Una
+campaña de Facebook también puede funcionar sin bot: con la ubicación de la conversión «Enlace propio» el botón del
+landing lleva a la URL de la oferta (vea [Enlace propio](#enlace-propio)). Con la ubicación de la conversión «Canal» el
+botón lleva a su canal, y cada persona recibe su propio enlace de invitación (vea [Canal](#canal)). La lista de campañas y la creación de una nueva están en la pestaña
+«Campañas» de la sección «Tracker». Sobre la sección y sus métricas vea [Tracker: descripción general](/es/tracker).
+
+## Fuentes de tráfico
+
+Al crear una campaña usted elige una fuente. De ella dependen la forma del enlace, el conjunto de pasos del asistente y
+qué configuraciones necesita.
+
+<Columns cols={3}>
+  <Card title="Facebook Ads" icon="facebook">
+    Un landing con el FB Pixel y la Conversion API. Requiere su propio dominio y un proxy. El enlace pasa por su dominio y lleva parámetros de URL con macros de Facebook. Puede ir sin bot, con la ubicación de la conversión «Enlace propio»: el botón del landing lleva a la URL de la oferta. La ubicación de la conversión «Canal» lleva a un canal por un enlace de invitación personal.
+  </Card>
+  <Card title="Telegram" icon="telegram">
+    Un enlace `t.me` directo sin landing. Sin píxel y sin proxy, el camino más corto al bot.
+  </Card>
+  <Card title="Enlace de invitación" icon="user-plus">
+    Una solicitud de unión a un canal privado: el bot la aprueba automáticamente y escribe primero. El enlace lo genera la plataforma.
+  </Card>
+</Columns>
+
+<Warning>
+  La fuente y el bot no se pueden cambiar después de crear la campaña. La atribución ya está vinculada a ellos, así que
+  para otra fuente u otro bot cree una campaña nueva. La ubicación de la conversión tampoco cambia: a una campaña «Enlace
+  propio» no se le puede asignar un bot, y a una campaña con bot no se le puede quitar. Una campaña «Canal» tampoco
+  puede cambiar de canal.
+</Warning>
+
+<Note>
+  El tracker ve clics solo en las campañas de Facebook: la persona pasa por el enlace a través de su dominio. Las
+  campañas de Telegram, «Enlace de invitación» y «Organic» no pasan por el tracker, así que no tienen clics. La página de
+  una campaña así no tiene las fichas «Clics» y «Clics únicos», la lista de campañas muestra un guion en esas columnas y en
+  EPC, y el CR se cuenta sobre las suscripciones.
+</Note>
+
+## Cómo crear una campaña
+
+El botón «Nueva campaña» en la parte superior de la lista abre el asistente. El número de pasos depende de la fuente
+elegida.
+
+| Fuente | Pasos del asistente |
+|---|---|
+| **Facebook Ads** | Básico, Punto de entrada, Tracking, Confirmación (4 pasos) |
+| **Telegram** | Básico, Punto de entrada, Confirmación (3 pasos, sin «Tracking») |
+| **Enlace de invitación** | Básico, «Bot, canal y entrada» (2 pasos) |
+
+A los pasos ya recorridos puede volver haciendo clic en su número. El botón «Siguiente» se activa solo cuando los campos
+obligatorios del paso actual están rellenos.
+
+<Steps>
+  <Step title="Básico" icon="pen">
+    El nombre de la campaña y la fuente de tráfico. El nombre lo ven solo usted y su equipo y nunca entra en el enlace público, así que escríbalo de forma que sea fácil encontrar la campaña en la lista (por ejemplo, `FB Test 2026-05`). Debajo, tres fichas permiten elegir la fuente: Facebook Ads, Telegram o Enlace de invitación.
+  </Step>
+  <Step title="Punto de entrada" icon="robot">
+    El bot, el bloque inicial del embudo y el landing. En Facebook primero se elige la ubicación de la conversión: «Bot», «Canal» o «Enlace propio» con la URL de la oferta. Para un enlace de invitación este paso se llama «Bot, canal y entrada» y funciona distinto: el bot, el canal al que unirse, el bloque inicial y el bloque al salir, sin landing. Detalles más abajo.
+  </Step>
+  <Step title="Tracking" icon="link">
+    Solo para Facebook Ads. Dominio, proxy, Facebook Pixel ID, CAPI Access Token, los parámetros de URL del enlace y la lista de eventos para enviar a Facebook. La fuente Telegram no tiene este paso.
+  </Step>
+  <Step title="Confirmación" icon="circle-check">
+    Un resumen de la configuración. El botón «Crear campaña» crea la campaña y le entrega el enlace de tracking listo. Un enlace de invitación no tiene un paso «Confirmación» aparte, y su botón se llama «Crear y generar enlace».
+  </Step>
+</Steps>
+
+### El paso «Punto de entrada»
+
+Aquí define exactamente a dónde llega el suscriptor después del clic.
+
+En una campaña de Facebook el paso empieza con la «Ubicación de la conversión»: a dónde lleva a la persona el botón
+del landing. De eso depende lo que rastrea la campaña.
+
+- **Bot.** La persona inicia el bot y el embudo le escribe. Se rastrean suscripciones, contactos, registros y depósitos.
+- **Canal.** Cada persona recibe su propio enlace de invitación al canal. Se rastrea quién se une y quién sale; a
+  Facebook se envía Subscribe.
+- **Enlace propio.** El botón lleva a la URL de la oferta: afiliado, sitio web o cualquier página. Se rastrean los
+  clics en el botón.
+
+La ubicación de la conversión se elige una sola vez: no se puede cambiar después de crear la campaña. Solo la fuente
+Facebook Ads tiene esta elección.
+
+<Columns cols={3}>
+  <Card title="Bot" icon="robot">
+    El bot al que llevará a los suscriptores de la campaña. El bot se elige una sola vez: no se puede cambiar después de crear la campaña. Una campaña «Enlace propio» no tiene bot.
+  </Card>
+  <Card title="Bloque inicial" icon="diagram-project">
+    Desde qué bloque del embudo empieza la conversación. «Auto» por defecto: el suscriptor sigue las condiciones de entrada normales de los bloques.
+  </Card>
+  <Card title="Landing" icon="window-maximize">
+    Una promo-página entre el clic y el bot, solo en las campañas de Facebook: el píxel vive en ella. Un enlace de
+    Telegram lleva directo al bot, así que no tiene landing.
+  </Card>
+</Columns>
+
+Sobre el bloque inicial y cómo influye en la conversación vea [Bloque inicial](#bloque-inicial) más abajo. Sobre los
+landings, sus tipos y su subida vea [Landings](/es/landings).
+
+Si elige «Enlace propio», no hay bot ni bloque inicial para elegir, y aparece el campo «URL de la oferta» con la
+dirección a la que lleva el botón del landing: afiliado, sitio web o cualquier página.
+Se necesita una dirección `https://` o `http://` de hasta 2048 caracteres, sin espacios ni caracteres invisibles. La
+macro `{{click_id}}` de la dirección se sustituye por el ID del clic de 36 caracteres, por eso en la longitud cuenta
+como 36. En la lista de landings quedan los landings de tipo «HTML personalizado» y «Sin landing». Cómo funciona una campaña así se explica en [Enlace propio](#enlace-propio).
+
+Si elige «Canal», en lugar del bloque inicial aparece la elección del canal. El bot debe ser administrador del canal con
+el permiso «Añadir suscriptores» («Añadir miembros» en un grupo), y entonces el canal aparece solo en la lista. Un canal
+donde el bot no tiene ese permiso no está disponible en la lista, igual que un canal que ya tiene una campaña «Enlace de
+invitación» de este bot: junto al nombre de ese canal se indica el motivo. Una ayuda debajo de la lista remite a la
+fuente «Enlace de invitación» para cuando necesite la solicitud de unión y el primer mensaje del bot. Una campaña así
+debe tener landing, y en la lista quedan solo los landings de un archivo ZIP con `{{offer}}` en el botón. Cómo funciona
+una campaña así se explica en [Canal](#canal).
+
+### El paso «Tracking» (Facebook)
+
+El paso «Tracking» aparece solo con la fuente Facebook Ads y está compuesto de varias secciones.
+
+<Steps>
+  <Step title="Dominio" icon="globe">
+    Su dominio por el que pasará el enlace de tracking. En la lista solo se ofrecen los dominios activos. Sin dominio la campaña se crea como borrador y no se le puede enviar tráfico. La gestión de dominios está en [Dominios y proxies](/es/domains-proxies).
+  </Step>
+  <Step title="Proxy para CAPI" icon="server">
+    Por qué proxy enviar los eventos a Facebook. Facebook no acepta eventos de la Conversion API desde direcciones de servidor, así que para lanzar una campaña de FB el proxy es obligatorio.
+  </Step>
+  <Step title="Facebook Pixel" icon="chart-simple">
+    Pixel ID y CAPI Access Token. Un token guardado no se vuelve a mostrar: el campo conserva una indicación de que ya está definido, y para cambiarlo se introduce uno nuevo. Al lado hay una ayuda sobre dónde obtener el token con instrucciones paso a paso y un botón «Probar conexión»: envía un evento de prueba a Facebook y muestra si Facebook lo aceptó o devolvió un error.
+  </Step>
+  <Step title="Parámetros de URL del enlace" icon="link">
+    Pares de nombre de parámetro y macro que se sustituyen en el enlace de tracking. Cada par se puede activar o desactivar con una casilla, y la macro se puede editar. Facebook rellena macros como `{{ad.id}}` con valores reales en el momento del clic en el anuncio.
+  </Step>
+  <Step title="Eventos CAPI" icon="arrows-turn-right">
+    Qué eventos del embudo enviar de vuelta a la Facebook Conversion API. Se configuran tanto los eventos del embudo (suscripción, unirse al canal, contacto, visita del landing, clic en el botón del landing) como los eventos de los postbacks de la red de afiliados (registro, FTD, RD). Elegir no enviar desactiva un evento concreto. Más sobre la entrega a CAPI abajo.
+  </Step>
+</Steps>
+
+<Note>
+  La fila de la visita del landing en los eventos CAPI se muestra solo si la campaña tiene un landing elegido: sin landing
+  ese evento nunca se dispara, así que la plataforma lo oculta. Del mismo modo, la fila «Clic en el botón del landing»
+  existe solo en una campaña «Enlace propio» con landing y en una campaña «Canal». La fila «Suscripción» existe solo en
+  la ubicación de la conversión «Bot», y la fila «Contacto» en «Bot» y «Canal». Una campaña «Canal» tiene la fila «Unión
+  al canal» en lugar de «Suscripción».
+</Note>
+
+## El enlace de tracking
+
+El enlace listo de la campaña es el que usted pega en sus fuentes de tráfico. Su forma depende de la fuente.
+
+Para **Telegram** es un enlace directo al bot con el código de la campaña:
+
+```
+https://t.me/<nombre_del_bot>?start=<codigo_de_campana>
+```
+
+Para **Facebook** el enlace pasa por su dominio y lleva parámetros de URL con macros. Facebook sustituye las macros con
+valores reales en el momento del clic en el anuncio:
+
+```
+https://<su_dominio>/<codigo_de_enlace>?adset_name={{adset.name}}&ad_id={{ad.id}}&campaign_name={{campaign.name}}
+```
+
+Por defecto para Facebook están activados estos pares de parámetro y macro de Facebook:
+
+| Parámetro | Macro de Facebook |
+|---|---|
+| `adset_name` | `{{adset.name}}` |
+| `ad_id` | `{{ad.id}}` |
+| `adset_id` | `{{adset.id}}` |
+| `utm_source` | `{{utm_source}}` |
+| `placement` | `{{placement}}` |
+| `campaign_name` | `{{campaign.name}}` |
+| `site_source_name` | `{{site_source_name}}` |
+| `ad_campaign_id` | `{{campaign.id}}` |
+
+Esos valores llegan al registro «Clics» y a los desgloses de la página de la campaña, así que usted ve qué conjunto de
+anuncios y qué anuncio trajeron el clic. La fuente Telegram no tiene esos parámetros: el enlace lleva directo al bot.
+
+<Warning>
+  Una campaña de FB solo se puede lanzar con su propio dominio: la plataforma no sirve tráfico de FB en el dominio común de
+  la plataforma. Sin dominio la campaña se queda como borrador. Para activar una campaña de FB también es obligatorio un
+  proxy, porque Facebook no acepta eventos de la Conversion API desde direcciones de servidor.
+</Warning>
+
+## Enlace propio
+
+Una campaña de Facebook con la ubicación de la conversión «Enlace propio» sirve cuando, después del anuncio, la persona
+debe ir directo a la URL de la oferta y no a un bot: afiliado, sitio web o cualquier página. El tracker sigue contando los clics, las visitas del
+landing y los clics en su botón, y envía eventos a Facebook.
+
+<Steps>
+  <Step title="Clic en el anuncio" icon="arrow-pointer">
+    La persona pasa por el enlace de tracking a través de su dominio. Se registra un clic y su `click_id`.
+  </Step>
+  <Step title="Landing" icon="window-maximize">
+    Se abre su landing de tipo «HTML personalizado» con el píxel de la campaña. En el botón con `{{offer}}` la
+    plataforma pone un enlace a su propio dominio.
+  </Step>
+  <Step title="Clic en el botón" icon="hand-pointer">
+    El tracker registra el clic en el botón y envía a la persona directo a la URL de la oferta, con el ID del clic en
+    lugar de `{{click_id}}`.
+  </Step>
+</Steps>
+
+Sin landing, el enlace de tracking lleva directo a la URL de la oferta. Una campaña así no tiene visitas del landing ni
+clics en el botón, solo los clics en el enlace.
+
+- **Landing.** Un clon de Telegram no funciona con una campaña «Enlace propio»: su título, foto y descripción vienen del bot.
+  Elija un landing de tipo «HTML personalizado» o «Sin landing».
+- **El dominio y el proxy** son obligatorios, como en cualquier campaña de Facebook: sin dominio la campaña se queda
+  como borrador.
+- **La URL de la oferta** se puede cambiar en la configuración de la campaña. Una campaña «Enlace propio» no tiene
+  bloque inicial.
+- **Postbacks de afiliados.** Para que la red de afiliados devuelva una conversión de esta campaña, pásele `{{click_id}}`
+  en el enlace dentro de la URL de la oferta: el postback se vincula al clic por ese ID.
+- **En la lista de campañas** la columna «Bot» dice «Enlace propio», y «Suscripciones» y «Contactos» muestran un guion: la
+  suscripción y el primer mensaje los ve solo un bot. Las columnas «Vistas de LP», «Clics en el botón» y «LP CTR» (clics
+  en el botón sobre vistas de LP) muestran cuántas personas llegaron al landing y pulsaron el botón. Mientras usted no
+  haya configurado las columnas, se ven de inmediato, junto con la columna «Clics».
+
+## Canal
+
+Una campaña de Facebook con la ubicación de la conversión «Canal» sirve cuando, después del anuncio, la persona debe
+entrar en su canal y el tracker debe saber quiénes de los que llegaron por el anuncio se unieron. Cada persona recibe su
+propio enlace de invitación al canal: por él el tracker reconoce que se unió, lo cuenta para la campaña y envía
+Subscribe a Facebook.
+
+<Steps>
+  <Step title="Clic en el anuncio" icon="arrow-pointer">
+    La persona pasa por el enlace de tracking a través de su dominio. Se registra un clic y su `click_id`.
+  </Step>
+  <Step title="Landing" icon="window-maximize">
+    Se abre su landing de un archivo ZIP con el píxel de la campaña. En el botón con `{{offer}}` la plataforma pone un
+    enlace a su propio dominio.
+  </Step>
+  <Step title="Clic en el botón" icon="hand-pointer">
+    El tracker registra el clic en el botón, el bot de la campaña crea para esta persona un enlace de invitación al
+    canal, y la persona va por él directo a Telegram.
+  </Step>
+  <Step title="Unión" icon="user-plus">
+    La persona se une al canal por su propio enlace, sin solicitud. El tracker lo cuenta para la campaña, y a Facebook
+    va el evento «Unión al canal», por defecto como Subscribe.
+  </Step>
+</Steps>
+
+### Qué preparar
+
+- **El bot como administrador del canal** con el permiso «Añadir suscriptores» («Añadir miembros» en un grupo): los
+  enlaces los crea el bot de la campaña, así que debe seguir siendo administrador con ese permiso y estar en ejecución.
+- **Un dominio y un proxy**, como en cualquier campaña de Facebook: sin dominio la campaña se queda como borrador.
+- **El Facebook Pixel ID y el CAPI Access Token** en el paso «Tracking»: por ellos Subscribe va a Facebook.
+- **Un landing de un archivo ZIP** con `{{offer}}` en el enlace del botón. Un clon de Telegram y «Sin landing» no sirven
+  para esta campaña: el enlace personal lo crea el clic en el botón. Cómo armar un landing así se explica en
+  [Landings](/es/landings).
+
+Una campaña «Canal» y una campaña «Enlace de invitación» no pueden compartir el canal de un mismo bot: elija otro canal
+u otro bot. Un canal puede tener varias campañas «Canal», por ejemplo para distintos anuncios o landings.
+
+### Qué se cuenta
+
+- **Clics, vistas de LP y clics en el botón**, como en una campaña «Enlace propio».
+- **Suscripciones.** En una campaña «Canal» son las uniones al canal por enlaces personales. Cada persona cuenta una vez.
+- **Contactos, registros y depósitos.** Una persona que se unió por un enlace personal se vuelve suscriptora del bot
+  cuando inicia el bot de la campaña o le escribe. Si antes no era suscriptora de este bot y llegó al bot dentro de los
+  30 días posteriores a unirse, queda como suscriptora de esta campaña: su primer mensaje, sus registros y sus
+  depósitos de los postbacks de afiliados cuentan para la campaña, y en «Suscripciones» sigue contando una vez. A
+  Facebook no va un segundo Subscribe.
+- **Las salidas** del canal se ven en la tarjeta [«Suscriptores del canal»](#suscriptores-del-canal) de la página de la
+  campaña.
+
+El bot de la campaña es un bot normal, y se paga como cualquier bot (vea [Facturación](/es/billing)). No escribe
+primero a quienes se unieron: Telegram permite a un bot escribir primero solo a quien envió una solicitud de unión. Si
+necesita el primer mensaje del bot, elija la fuente [«Enlace de invitación»](#enlace-de-invitación). Los suscriptores
+que escribieron al bot por su cuenta siguen las condiciones de entrada normales de los bloques del embudo. Una campaña
+«Canal» no tiene bloque al salir: cuando un suscriptor así sale del canal, se disparan los bloques del bot con la
+condición «Salió del canal».
+
+### Enlaces en el canal
+
+El bot crea un enlace de invitación para cada persona que pulsa el botón, por eso la lista de enlaces de invitación del
+canal en Telegram crece. Los nombres de estos enlaces empiezan por `tbf-`. Cada enlace deja entrar al canal a una
+persona.
+
+Si no se pudo crear un enlace personal, el botón igualmente lleva al canal: un canal público se abre por su dirección,
+y uno privado por el enlace común de la campaña. No se sabe qué clic trajo a esa persona, así que estas uniones no van
+a «Suscripciones» ni a Facebook. La tarjeta «Suscriptores del canal» muestra las uniones por el enlace común en una
+línea aparte, y reúne las pulsaciones sin enlace personal en el bloque «Enlaces no creados».
+
+- **En la lista de campañas** la columna «Bot» muestra «Canal» y la dirección del canal debajo del nombre del bot, por
+  ejemplo «Canal @my_channel» (el título en un canal privado). Las columnas «Vistas de LP», «Clics en el botón» y «LP
+  CTR» se cuentan en una campaña así.
+- **El archivo** revoca el enlace común de la campaña, y una campaña archivada no crea enlaces personales nuevos. Los
+  enlaces personales ya entregados funcionan hasta que caducan.
+- **El bot y el canal** no cambian después de crear la campaña. El landing se puede cambiar en la configuración de la
+  campaña por otro landing de un archivo ZIP con `{{offer}}`.
+- **Un archivo del landing sin `{{offer}}`.** Si vuelve a subir el archivo del landing de la campaña sin `{{offer}}` en
+  el botón, el landing se abre tal cual, pero el botón no lleva al canal ni crea enlaces personales. La página de la
+  campaña muestra entonces en rojo la advertencia «El archivo no tiene `{{offer}}`: el botón no seguirá el enlace de la
+  campaña y sus clics no se contarán», y el asistente muestra en rojo la ayuda «Sirven las landings de un archivo ZIP
+  con `{{offer}}` en el botón». Suba un archivo con `{{offer}}` en el enlace del botón.
+
+## Bloque inicial
+
+En el punto de entrada se puede definir el bloque inicial del embudo. Entonces todos los que llegan por ese enlace caen
+directamente en ese bloque al iniciar el bot, saltándose las condiciones de entrada. «Auto» es el valor por defecto, y el
+suscriptor sigue las condiciones normales de los bloques. Las campañas «Enlace propio» y «Canal» no tienen bloque inicial.
+
+<Info>
+  Cambiar el bloque inicial se aplica desde el próximo inicio del bot por el enlace de la campaña. Los diálogos
+  actuales siguen su escenario, y el bloque elegido no los mueve.
+</Info>
+
+Los bloques para elegir se toman del bot de esta campaña. Los bloques activos van primero, mientras los de reserva en el
+tipo «Draft» se muestran con una marca y no se pueden elegir. Sobre los bloques, las condiciones de entrada y los
+disparadores vea [Editor de flujos](/es/constructor).
+
+## Estados y ciclo de vida
+
+Una campaña pasa por cuatro estados.
+
+| Estado | Qué significa |
+|---|---|
+| **Borrador** | Se está configurando, no se debe enviar tráfico (por ejemplo, todavía no hay dominio elegido). |
+| **Activa** | Acepta tráfico, el enlace funciona. |
+| **En pausa** | Detenida temporalmente, se puede devolver al trabajo. |
+| **Archivada** | El landing ya no se abre. Las campañas archivadas siguen en la lista y se ven con el filtro «Archivadas» con su historial de tráfico y conversiones; una campaña archivada no se puede devolver al trabajo. |
+
+Desde la lista de campañas hay acciones por fila (editar, copiar el enlace, pausar, lanzar, archivar, eliminar) y acciones
+masivas sobre varias campañas seleccionadas a la vez.
+
+<Warning>
+  Solo se puede eliminar una campaña sin tráfico: sin clics y sin suscriptores que hayan llegado por su enlace. Eso no se
+  puede deshacer. Si ya hubo tráfico, use el archivo para conservar el historial de tráfico y conversiones.
+</Warning>
+
+<Tip>
+  Si edita una campaña en borrador y en ese paso rellena lo que faltaba (un dominio, y para Facebook también un proxy), se
+  lanza al guardar: el estado pasa a «Activa» y no hay que pulsar «Lanzar» a mano.
+</Tip>
+
+## Enlace de invitación
+
+Un enlace de invitación lleva a un canal privado. La persona envía una solicitud de unión, el bot la aprueba
+automáticamente y escribe primero al suscriptor por mensajes privados, iniciando el embudo. Aquí no hacen falta landing ni
+píxel, así que esta fuente tiene solo dos pasos: «Básico» y «Bot, canal y entrada».
+
+<Steps>
+  <Step title="Haga al bot administrador del canal" icon="shield-halved">
+    El bot debe ser administrador del canal con el permiso «Añadir suscriptores» (en un grupo este permiso se llama «Añadir miembros»). Después de eso el canal aparece por sí solo en la lista del paso «Bot, canal y entrada». Si el bot ya era administrador antes y el canal no está en la lista, quite al bot y vuelva a hacerlo administrador.
+  </Step>
+  <Step title="Elija el bot y el canal" icon="link">
+    La fuente «Enlace de invitación», después el bot, el canal al que unirse, el bloque inicial y el bloque al salir. Los canales sin el permiso «Añadir suscriptores» no están disponibles en la lista: sin ese permiso la aprobación de solicitudes no funciona. Si hay un bloque inicial elegido, el suscriptor cae en él justo después de que se apruebe la solicitud; si no, se dispara el bloque del bot con el disparador «Solicitud aprobada». El bloque al salir se ejecuta cuando alguien que se unió por el enlace de esta campaña sale del canal o es eliminado. La casilla «No escribir a quienes fueron eliminados del canal» deja para los eliminados solo las etiquetas y las solicitudes API «URL externa». A quienes eliminó el propio Telegram el bot no les escribe ni siquiera sin ella.
+  </Step>
+  <Step title="Cree y reparta el enlace" icon="share-nodes">
+    El botón «Crear y generar enlace» le entrega el enlace de invitación listo en la pantalla, y se puede copiar. Péguelo en sus fuentes de tráfico. Cada persona que lo siga y envíe una solicitud será aprobada automáticamente y entrará al bloque inicial de la campaña o, si no hay uno elegido, al embudo por el disparador «Solicitud aprobada».
+  </Step>
+</Steps>
+
+<Note>
+  Si hay un bloque inicial elegido, los bloques con el disparador «Solicitud aprobada» no se disparan para quienes se unieron por el enlace de esta campaña, y el bloque inicial se ejecuta en cualquier paso del embudo en que esté el suscriptor. En ese caso ponga las etiquetas y las solicitudes API de la unión al canal en el propio bloque inicial.
+</Note>
+
+<Note>
+  Si hay un bloque al salir elegido, los bloques con la condición «Salió del canal» no se ejecutan para quienes se unieron por el enlace de esta campaña, y el bloque al salir se ejecuta en cualquier paso del embudo en que esté el suscriptor. Para quienes la plataforma no sabe con certeza que se unieron por el enlace de esta campaña (por ejemplo, se unieron hace tiempo o por otro enlace), se ejecutan los bloques del bot con la condición «Salió del canal». Si no hay un bloque al salir elegido, las salidas van por esos bloques. El bloque al salir ve solo las salidas de las que Telegram informa al bot.
+</Note>
+
+<Warning>
+  En un canal las solicitudes las debe aprobar un solo bot: es una restricción de Telegram, y solo el bot que aprobó una
+  solicitud puede escribir primero a ese suscriptor. Si varios bots aprueban solicitudes en el canal, las solicitudes
+  aprobadas por los demás no llegan al tracker y no sale ningún mensaje al suscriptor.
+</Warning>
+
+El botón «Regenerar» emite un enlace nuevo y revoca el anterior: quien tuviera el enlace previo ya no podrá enviar una
+solicitud con él. Sobre el disparador «Solicitud aprobada» y la construcción del embudo después de unirse al canal lea
+[Editor de flujos](/es/constructor).
+
+Eliminar o archivar la campaña también revoca su enlace en Telegram, y el cuadro de confirmación lo advierte.
+El enlace lo revoca el bot de la campaña, así que debe seguir siendo administrador del canal con el permiso
+«Añadir suscriptores»; si no, solo el propietario del canal puede revocar el enlace, en la configuración del canal en
+Telegram. Pausar no revoca el enlace: el bot sigue aprobando las solicitudes enviadas con él.
+
+### Suscriptores del canal
+
+En la página de una campaña «Enlace de invitación» o «Canal» de la sección «Tracker», debajo del selector de período,
+la tarjeta «Suscriptores del canal» muestra por día cuántas personas se unieron al canal por el enlace de esta campaña y
+cuántas de ellas salieron. En una campaña «Canal», los enlaces de esta campaña son los enlaces de invitación personales
+de sus personas.
+
+| Métrica | Qué cuenta |
+|---|---|
+| **Se unieron** | Cuántas veces se unieron al canal por el enlace de esta campaña. Cada vez cuenta por separado: si una persona se unió, salió y volvió a unirse por el enlace, son dos veces. |
+| **Salieron** | Cuántas personas que se unieron por el enlace de esta campaña salieron del canal o fueron eliminadas. Haga clic en el número «Salieron» para ver cuántas salieron por sí mismas y cuántas fueron eliminadas por un administrador. |
+| **Crecimiento neto** | Los que se unieron menos los que salieron. Un signo más significa que en el canal hay más personas de esta campaña; un signo menos, que hay menos. |
+
+La tarjeta se abre con el gráfico «Se unieron» y «Salieron» por día. El botón «Tabla» muestra los mismos días como
+tabla, los más recientes arriba; la tarjeta recuerda su elección en este navegador. Pase el cursor sobre el gráfico, o
+selecciónelo y recorra los días con las flechas del teclado, para ver los números de un día.
+
+<Note>
+  Las fechas se cuentan en tiempo universal UTC, como en todo el tracker. Si usted trabaja en una zona al este de UTC,
+  quienes se unen de noche por su hora local caen en la fecha UTC anterior.
+</Note>
+
+Los datos se registran desde el momento en que el bot de la campaña empezó a recibirlos de Telegram. La tarjeta no
+muestra los días anteriores, y «Salieron» cuenta solo a las personas que se unieron por el enlace con el registro ya
+en marcha: las salidas de quienes se unieron antes no entran en la tarjeta. Si el período elegido empieza antes, encima
+de los números aparece la línea «Los datos se registran desde el» con la fecha de inicio, y debajo de los números,
+«desde el» y la fecha.
+
+Un día marcado como «Datos parciales» no quedó registrado por completo: pasa el primer día de registro y los días en
+que el bot dejó de recibir los datos durante un tiempo. «Sin datos» significa que ese día no se registró nada y no se
+sabe cuántas personas se unieron y salieron. Si el bot ya no es administrador del canal, la tarjeta muestra la misma
+advertencia que el asistente de la campaña: hasta que el bot vuelva a ser administrador, los datos no se registran.
+En una campaña «Canal» la advertencia dice: «El bot ya no es administrador del canal: no se crean enlaces de
+invitación. Vuelva a promover al bot a administrador.» Los números de los últimos días pueden crecer un poco si
+Telegram informó con retraso de que alguien se unió o salió.
+
+En una campaña «Canal» la tarjeta muestra dos cosas más.
+
+- **La línea «por el enlace normal del canal»** debajo de los números, por ejemplo «3 por el enlace normal del canal»:
+  cuántas personas se unieron a un canal privado por el enlace común de la campaña cuando no se pudo crear un enlace
+  personal. No van a «Se unieron», a «Suscripciones» ni a Facebook: no se sabe qué clic trajo a estas personas. La
+  línea no aparece mientras no haya uniones así.
+- **El bloque «Enlaces no creados»**: cuántas pulsaciones del botón del landing en el período quedaron sin enlace
+  personal, por motivo. Esa persona igualmente entra en el canal, pero sin enlace personal. El bloque no aparece
+  mientras no haya pulsaciones así.
+
+| Motivo | Qué significa y qué hacer |
+|---|---|
+| **El bot no tiene el permiso «Añadir suscriptores»** | El bot no es administrador del canal o no tiene el permiso «Añadir suscriptores». Promueva al bot a administrador con ese permiso. |
+| **El bot no está en ejecución** | El bot de la campaña está desactivado o dejó de estar disponible. Vea [Configuración del bot](/es/bot-settings#actividad). |
+| **Clics repetidos** | El botón se pulsó muchas veces seguidas o en un landing abierto hace mucho. Siempre hay unas pocas pulsaciones así. |
+| **Error temporal** | El enlace no se pudo crear en ese momento, por ejemplo Telegram no respondió enseguida. Si el número crece, escriba a soporte. |
+| **Campaña archivada** | El botón se pulsó en un landing abierto antes de archivar la campaña. |
+
+«Salieron» cuenta solo las salidas de las que Telegram informa al bot. Telegram retira de vez en cuando las cuentas
+eliminadas de los canales; si no lo informa al bot, el número de suscriptores del canal en el propio Telegram baja más
+de lo que muestra la tarjeta. Las salidas que Telegram informó sin intervención de un administrador aparecen en el
+desglose en una línea aparte, «Eliminadas por Telegram», cuando las hay.
+
+Una campaña archivada tiene su enlace revocado: nadie nuevo se une por él, pero las salidas de quienes se unieron
+antes siguen contando, así que el crecimiento neto de esos días puede ser negativo.
+
+La ficha «Suscripciones» de la misma página cuenta a cada persona una vez: si la persona ya es suscriptora del bot
+(llegó antes por esta u otra campaña), volver a unirse por el enlace no le da una suscripción nueva. Por eso «Se
+unieron» puede ser mayor que «Suscripciones». También puede pasar lo contrario: en «Todo el tiempo» las fichas cuentan
+desde la creación de la campaña, y la tarjeta solo desde el inicio del registro. Una campaña «Enlace de invitación» no
+tiene las fichas «Clics» y «Clics únicos»: por un enlace de invitación la persona va directo a Telegram, y el tracker no
+ve ningún clic. El CR del informe de la campaña se cuenta sobre las suscripciones.
+
+En una campaña «Canal» la ficha «Suscripciones» cuenta las uniones por enlaces personales, cada persona una vez, así
+que «Se unieron» también puede ser mayor. Tiene clics, como cualquier campaña de Facebook.
+
+## Envío de eventos a Facebook (CAPI)
+
+Para las campañas de FB BotFlow puede enviar eventos del embudo de vuelta a Facebook por la Conversion API, para que el
+algoritmo optimice la compra. En el paso «Tracking» usted define el Pixel ID, el CAPI Access Token y elige qué enviar.
+
+| Evento | De dónde viene | Por defecto |
+|---|---|---|
+| **Visita del landing** | El píxel del landing | Se envía |
+| **Clic en el botón del landing** | El botón del landing con `{{offer}}` (las campañas «Enlace propio» y «Canal») | No se envía hasta que elija un evento para él |
+| **Suscripción** | El bot (una suscripción al bot) | Se envía |
+| **Unión al canal** | Una unión por un enlace personal (una campaña «Canal») | Se envía como Subscribe |
+| **Contacto (primer mensaje)** | El bot (el primer mensaje del suscriptor) | Se envía |
+| **Registro** | Un postback de la red de afiliados | Se envía |
+| **FTD (primer depósito)** | Un postback de la red de afiliados | Se envía como Purchase con el monto |
+| **RD (depósito repetido)** | Un postback de la red de afiliados | No se envía por defecto |
+
+FTD y RD van a Facebook como Purchase con el monto del depósito: es la señal principal para la optimización. RD está
+desactivado por defecto: la optimización de Facebook se construye sobre el primer depósito. Los repetidos se pueden
+activar a mano en el paso «Tracking».
+
+<Note>
+  Una campaña «Enlace propio» no tiene las filas «Suscripción» y «Contacto»: solo un bot las ve. El clic en el botón del landing
+  no va a Facebook hasta que elija un evento para él en el paso «Tracking» de la configuración de la campaña. Tenga en
+  cuenta: optimizar por el clic en el botón enseña a Facebook a buscar a quienes hacen clic, no a quienes se suscriben.
+  Las uniones al canal las rastrean las campañas «Canal» y «Enlace de invitación».
+</Note>
+
+<Note>
+  Una campaña «Canal» no tiene la fila «Suscripción», tiene «Unión al canal» en su lugar: a Facebook va Subscribe con
+  la hora de la unión. Las uniones por el enlace normal del canal no van a Facebook. Un suscriptor que después escribió
+  al bot no da un segundo Subscribe, y su primer mensaje va como la fila «Contacto».
+</Note>
+
+<Info>
+  La entrega de eventos a Facebook se ve en la página de la campaña (el bloque «Envío a Facebook CAPI») y en el reporte
+  «Conversiones» en la pestaña «Salientes»: los estados «Enviando», «Entregado», «Error». Sobre los postbacks entrantes de
+  las redes de afiliados vea [Postbacks y afiliados](/es/postbacks).
+</Info>
+
+## Tráfico orgánico
+
+La campaña «Organic» se crea automáticamente para un bot y reúne los inicios del bot sin campaña: cuando una persona
+encontró el bot por su cuenta y envió `/start` sin código de campaña. No se puede eliminar, renombrar ni editar: no tiene
+enlace, landing ni píxel, y las personas que llegan siguen las condiciones de entrada habituales de los bloques del embudo.
+
+<Note>
+  Una visita al landing y un inicio del bot son eventos distintos. Una visita al landing es una llegada a la promo-página,
+  y puede no llegar nunca al bot. Iniciar el bot con `/start` crea un suscriptor y abre el embudo. En los reportes están
+  separados. Más sobre el camino del clic y las métricas (Click2LP, Click2FTD, Reg2Dep, FTD, RD, EPC) en
+  [Tracker: descripción general](/es/tracker) y [Reportes](/es/reports).
+</Note>
+
+## Qué sigue
+
+<Columns cols={2}>
+  <Card title="Landings" icon="window-maximize" href="/es/landings">
+    Clones de Telegram y landings «HTML personalizado» entre el clic y el bot.
+  </Card>
+  <Card title="Dominios y proxies" icon="globe" href="/es/domains-proxies">
+    Sus dominios para los enlaces de FB y proxies para enviar eventos a Facebook.
+  </Card>
+  <Card title="Postbacks y afiliados" icon="arrow-right-arrow-left" href="/es/postbacks">
+    Recepción de conversiones de las redes de afiliados por `click_id`.
+  </Card>
+  <Card title="Editor de flujos" icon="diagram-project" href="/es/constructor">
+    Dónde cae un suscriptor después de iniciar el bot: bloques, condiciones, disparadores.
+  </Card>
+</Columns>

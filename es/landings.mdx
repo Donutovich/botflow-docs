@@ -1,0 +1,220 @@
+---
+title: "Landings"
+description: "La página entre un clic y el bot: clones de Telegram y archivos HTML personalizados con píxel para el tráfico de FB."
+icon: "window-maximize"
+---
+
+Un landing es una promo-página entre el clic publicitario y el paso siguiente: al bot, en una campaña de Facebook «Canal»
+al canal, y en una campaña de Facebook «Enlace propio» a la URL de la oferta. Para el tráfico de Facebook hace falta por el píxel: el landing es el que lleva el píxel y
+separa el clic publicitario del paso a Telegram. Para el tráfico directo de Telegram no hace falta landing, el enlace
+lleva al bot directamente.
+
+## Dónde están los landings
+
+En el menú izquierdo de la empresa abra la sección **Tracker** y vaya a la pestaña **Landings**. Aquí ve todos los landings
+de la empresa, su estado y sus métricas. El botón **Nuevo landing** empieza a crear uno.
+
+<Info>
+  Los landings, como todo el tracker, están disponibles para los miembros con un rol en el tracker («Comprador», «Líder de
+  equipo comprador») y para los administradores de la empresa. Un miembro sin rol en el tracker no ve la pestaña. Sobre los roles
+  vea [Configuración y accesos](/es/settings).
+</Info>
+
+## Dos tipos de landing
+
+<Columns cols={2}>
+  <Card title="Clon de Telegram" icon="clone">
+    Una copia de la página pública `t.me/<bot>`. El encabezado, el avatar y la descripción se toman de la configuración del bot en @BotFather. No hay nada que subir. Funciona solo en una campaña con bot.
+  </Card>
+  <Card title="HTML personalizado" icon="file-code">
+    Un archivo ZIP con su propio `index.html`. El maquetado que quiera. En el enlace del botón de paso se inserta un placeholder, donde la plataforma sustituye el enlace de la campaña: al bot, al canal o a la URL de la oferta. Hasta 50 MB.
+  </Card>
+</Columns>
+
+El tipo se elige al crear y determina el conjunto de ajustes. El nombre del landing (por ejemplo, «@mybot principal t.me» o
+«VIP funnel») lo ven solo usted y su equipo y nunca llega a los anuncios.
+
+## Clon de Telegram
+
+El clon repite el aspecto de la página pública `t.me/<bot>`, pero sin la cabecera de Telegram y sin redirección automática:
+las redes publicitarias prohíben esa redirección. El botón de paso lleva al bot con un enlace del tipo
+`t.me/<bot>?start=<click_id>`.
+
+Al crearlo usted elige un bot, y los campos de la página se toman de su información en @BotFather. Cualquier campo se puede
+sobrescribir en la configuración del landing. Un campo vacío toma el valor actual del bot.
+
+| Campo | Qué muestra | Si está vacío |
+|---|---|---|
+| **Encabezado** | El nombre sobre el botón | El nombre actual del bot en @BotFather |
+| **About** | La descripción bajo el encabezado | La descripción corta del bot (`/setabouttext`) |
+| **Extra** | Una línea bajo el encabezado | El `@username` del bot |
+| **Texto del botón** | La leyenda del botón de paso | `Start Bot` |
+| **Foto** | La imagen de la página | El avatar del bot |
+| **Nota al pie** | El texto bajo el botón | La nota estándar sobre iniciar en Telegram |
+
+La foto se sube como JPEG, PNG o WebP de hasta 5 MB. Si elimina la foto, vuelve a sustituirse el avatar del bot.
+
+<Note>
+  Las ediciones de un clon se aplican a toda la página a la vez: al encabezado, a la descripción y a la vista previa que se
+  muestra cuando el enlace se envía por mensajería.
+</Note>
+
+## HTML personalizado
+
+Si necesita su propio diseño, suba un archivo ZIP con su landing. Dentro del archivo es obligatorio un `index.html` (en la
+raíz o en una sola carpeta anidada). El tamaño máximo del archivo es 50 MB, el de cada archivo que contiene 25 MB, el de
+`index.html` 5 MB. Todos los landings personalizados de la empresa juntos ocupan hasta 1 GB y 20 000 archivos: para
+subir un ZIP más allá de eso, elimine un landing que ya no necesite.
+
+Para que el botón de paso siga el enlace de la campaña, en su enlace (href) debe haber el placeholder `{{offer}}`. Al
+mostrar la página, la plataforma lo reemplaza por un enlace personal `t.me/<bot>?start=<click_id>` con el código de clic
+de ese visitante. En una campaña «Enlace propio» la plataforma pone un enlace a su propio dominio: el tracker cuenta el clic en
+el botón y envía a la persona a la URL de la oferta de la campaña. Lo mismo en una campaña «Canal»: el tracker cuenta el
+clic en el botón, el bot de la campaña crea para la persona un enlace de invitación personal, y la persona entra por él
+al canal. A una campaña «Canal» solo le sirven los landings de un archivo ZIP con `{{offer}}` en el botón: el enlace
+personal lo crea el clic en el botón.
+
+```html
+<a href="{{offer}}">Abrir en Telegram</a>
+```
+
+Además puede usar el placeholder `{{click_id}}` dentro del HTML si quiere pasar el código del clic a sus propios scripts o
+píxeles de la página.
+
+Los placeholders se buscan y se reemplazan solo en `index.html`. En los scripts y estilos del archivo `{{offer}}` queda
+tal cual, y el botón no lleva a ninguna parte.
+
+<Warning>
+  Si `index.html` no tiene `{{offer}}`, el landing se sube igualmente, pero aparece la advertencia «El archivo no tiene
+  `{{offer}}`: el botón no seguirá el enlace de la campaña y sus clics no se contarán». Compruebe que el placeholder está
+  justamente en el href del botón y suba el archivo de nuevo.
+</Warning>
+
+<Warning>
+  Si el archivo ya tiene su propio código de Facebook Pixel, aparece una segunda advertencia. Quite su píxel y su evento
+  del botón: el píxel de la campaña lo pone la plataforma, si no los eventos se cuentan dos veces.
+</Warning>
+
+<Tip>
+  Los placeholders `{{offer}}` y `{{click_id}}` se escriben exactamente así, entre llaves dobles. Las llaves simples
+  (`{offer}`) no se reconocen y no se reemplazan.
+</Tip>
+
+Subir un ZIP de nuevo reemplaza la versión anterior del landing. Los demás archivos del archivo (estilos, imágenes, scripts)
+se sirven junto con la página, y no hay que enlazar nada desde fuera.
+
+## El landing por defecto
+
+Para cada bot la plataforma crea automáticamente un clon de Telegram marcado como **Por defecto**. Siempre refleja la
+configuración actual del bot en @BotFather, así que no se puede editar ni eliminar; edite el perfil del bot en su lugar. Si
+necesita su propio encabezado o imagen, cree un clon de Telegram aparte y configúrelo.
+
+## Estados
+
+| Estado | Qué significa |
+|---|---|
+| **Borrador** | Creado pero no listo para mostrarse. |
+| **Desplegando** | La página se está preparando. |
+| **Activo** | Listo para mostrarse, se puede asignar a campañas. |
+| **Error** | Algo salió mal en la preparación, el landing no se puede mostrar. |
+
+Un clon de Telegram se activa justo después de crearse. Un landing personalizado se crea junto con su archivo ZIP y
+queda activo de inmediato: si el archivo no pasa la verificación (sin `index.html`, demasiado grande, no es un ZIP), el
+landing no se crea y la ventana muestra el error.
+
+## Métricas del landing
+
+De cada landing se cuentan clics, visitas y pasos al bot. Una visita del landing (**LP view**) se registra por separado del
+clic: el clic se registra al pedir la página, mientras la LP view se marca cuando la página se renderizó de verdad para el
+visitante. Eso permite ver qué proporción de clics llegó al landing y pulsó el botón hacia el bot.
+
+| Columna | Significado |
+|---|---|
+| **Clics** | Visitas al landing por el enlace de tracking. |
+| **LP views** | Renderizados reales de la página para un visitante. |
+| **Clics en el botón** | Clics en el botón del landing. Se cuentan en las campañas «Enlace propio» con landing y en las campañas «Canal». |
+| **Inicios del bot** | Pasos al bot desde este landing (se crea un suscriptor). |
+| **Click2LP** | La proporción de clics que llegaron a una visita del landing. |
+| **LP2Bot** | La proporción de visitas del landing que pasaron al bot. |
+| **Click2Bot** | Conversión de extremo a extremo del clic al inicio del bot. |
+
+Los nombres de las métricas son iguales en todos los idiomas de la interfaz. El período se elige arriba de la pestaña:
+«Hoy», «Ayer», «Últimos 7 días», «Últimos 30 días», «Todo el tiempo» o «Personalizado». La lista se puede ordenar por
+cualquier columna numérica, y el conjunto de columnas se configura con el botón «Columnas».
+
+<Note>
+  Una visita al landing y un inicio del bot son eventos distintos. Una visita al landing es una llegada a la promo-página, y
+  puede no llegar nunca al bot. Iniciar el bot con `/start` crea un suscriptor y abre el embudo. En los reportes del tracker
+  están separados. Más en [Tracker: descripción general](/es/tracker).
+</Note>
+
+En una campaña «Enlace propio» el botón del landing lleva a la URL de la oferta. Sus clics («Clics en el botón») se ven en la
+lista de campañas, en la página de la campaña y en la columna «Clics en el botón» de esta pestaña, y la proporción LP
+CTR (clics en el botón sobre vistas de LP) solo en la lista de campañas, más en [Campañas](/es/campaigns#enlace-propio).
+
+En una campaña «Canal» el botón del landing lleva al canal por un enlace de invitación personal. Sus clics en el botón
+se cuentan igual, y los «Inicios del bot» de un landing así son las personas que se unieron por un enlace personal,
+después escribieron al bot por su cuenta y se volvieron suscriptoras de la campaña. Más en
+[Campañas](/es/campaigns#canal).
+
+## Cómo conectar un landing al tráfico
+
+Un landing no acepta tráfico por sí solo. Hay que asignarlo a una campaña: entonces las visitas por el enlace de la campaña
+abren ese landing.
+
+<Steps>
+  <Step title="Cree el landing" icon="window-maximize">
+    Arme un clon de Telegram o suba un ZIP personalizado y llévelo al estado «Activo».
+  </Step>
+  <Step title="Elíjalo en la campaña" icon="link">
+    En el asistente de campaña, en el paso «Punto de entrada», indique el bot (el bot y el canal en la ubicación de la conversión «Canal», o «Enlace propio» con la URL de la oferta) y el landing. Para la fuente Facebook el landing lleva el píxel. Cómo crear una campaña se describe en [Campañas](/es/campaigns).
+  </Step>
+  <Step title="Lance el tráfico" icon="arrow-pointer">
+    Reparta el enlace de tracking de la campaña. Cada visitante verá el landing, y el botón lo llevará al bot, al canal o a la URL de la oferta vinculado a un `click_id`.
+  </Step>
+</Steps>
+
+<Info>
+  El píxel de Facebook se define en la configuración de la campaña y no en el landing: la plataforma lo inserta en la página
+  al mostrarla. El evento PageView se dispara en una visita del landing, y los eventos de servidor van por la Conversion API.
+  Sobre el píxel y los postbacks vea [Postbacks y conversiones](/es/postbacks).
+</Info>
+
+## Gestión de la lista
+
+<Columns cols={2}>
+  <Card title="Búsqueda y filtro" icon="magnifying-glass">
+    Búsqueda por nombre y filtro por estado: «Todos», «Activos», «Borradores».
+  </Card>
+  <Card title="Vista previa" icon="eye">
+    El botón de vista previa abre el landing en una pestaña nueva. Es una visualización de servicio: no se añade el píxel de la campaña, el código estándar de Facebook Pixel del archivo se desactiva y la visita no entra en las métricas. Un landing de tipo «HTML personalizado» se abre también en una empresa sin bots. Si la empresa tiene un dominio activo, ese landing se abre en él con un enlace válido durante una hora, con las imágenes y los estilos del archivo, tal como lo verán los visitantes. El dominio se toma de una campaña con este landing y, si no la hay, de sus dominios, empezando por uno que ya funciona en una campaña. Sin dominio, las imágenes y los estilos del archivo no se cargan en la vista previa: agregue un dominio en «Dominios».
+  </Card>
+  <Card title="Edición" icon="pen">
+    Cambiar los campos de un clon o reemplazar el ZIP de un landing personalizado. El landing «Por defecto» no se puede editar.
+  </Card>
+  <Card title="Eliminación" icon="trash">
+    Un landing se puede eliminar de uno en uno o en masa seleccionando varias filas. El landing «Por defecto» no se puede eliminar.
+  </Card>
+</Columns>
+
+<Note>
+  Un comprador ve y edita sus propios landings, un líder de equipo comprador ve los de sus compradores y los suyos, y un
+  administrador de la empresa los ve todos.
+</Note>
+
+## Qué sigue
+
+<Columns cols={2}>
+  <Card title="Tracker: descripción general" icon="chart-line" href="/es/tracker">
+    Clics, conversiones y el camino del clic al depósito.
+  </Card>
+  <Card title="Campañas" icon="link" href="/es/campaigns">
+    Cómo crear una campaña y conectarle un landing.
+  </Card>
+  <Card title="Dominios y proxies" icon="globe" href="/es/domains-proxies">
+    Su propio dominio para los enlaces de FB y un proxy para la Conversion API.
+  </Card>
+  <Card title="Postbacks y conversiones" icon="receipt" href="/es/postbacks">
+    Recepción de eventos de las redes de afiliados y envío a Facebook.
+  </Card>
+</Columns>

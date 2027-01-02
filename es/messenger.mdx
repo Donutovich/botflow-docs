@@ -1,0 +1,318 @@
+---
+title: "Mensajería"
+description: "Chat con los suscriptores a través de sus bots: lista de chats, filtros y filtros rápidos del embudo, plantillas de respuesta, medios, traducción, estados de entrega y traspaso de la conversación al operador con IA."
+icon: "comments"
+---
+
+La Mensajería es un chat con sus suscriptores por encima de sus bots. En el menú del bot se abre como **«Mensajes»** (el grupo **«Bandeja de entrada»**). Los operadores ven todos los diálogos en una sola ventana y responden a mano, mientras algunas conversaciones las lleva el [operador con IA](/es/ai-operator). La sección está siempre abierta para un bot seleccionado: la lista de chats a la izquierda, el diálogo en el centro, la ficha del suscriptor a la derecha. La pantalla funciona igual que Telegram Web.
+
+Las [cuentas de Telegram](/es/telegram-accounts) conectadas tienen la misma sección «Mensajes». En qué se diferencian sus conversaciones de las de los bots se describe en [Chats de las cuentas de Telegram](#chats-de-las-cuentas-de-telegram).
+
+<Note>La fila de un chat aparece cuando el suscriptor escribe al bot por primera vez, y también cuando llega por una invitación y su solicitud de unión se aprueba. Con una invitación el bot puede escribir primero, pero por un tiempo limitado: unos 5 minutos, mientras el suscriptor no haya respondido. Después podrá escribirle cuando él responda. Los clics en anuncios y las visitas a un enlace no crean un chat por sí mismos. Los suscriptores importados también se muestran en la lista aunque nunca hayan escrito al bot: esos chats quedan al final.</Note>
+
+## Lista de chats
+
+La columna izquierda contiene todos los diálogos del bot. Cada fila muestra el avatar, el nombre del suscriptor, una vista previa del último mensaje, su hora y las [etiquetas](/es/tags) del suscriptor. Las vistas previas de los mensajes salientes empiezan con «Tú:». Si el último mensaje fue un medio, en lugar del texto aparece su tipo, por ejemplo «Foto» o «Mensaje de voz». Los diálogos no leídos llevan un contador, y los suscriptores que bloquearon el bot llevan la marca «Bloqueó el bot». Si no caben todas las etiquetas en la fila, al final está el número de las demás: púlselo para verlas todas.
+
+Haga clic derecho en un chat (mantenga pulsado en el teléfono) para abrir su menú: «Abrir en una nueva pestaña», «Mover al bloque», «Bloquear usuario» y «Eliminar». El conjunto de opciones depende del rol.
+
+### Búsqueda
+
+El campo «Buscar» en la parte superior de la columna busca por nombre, apellido, username y Telegram ID. Mientras el campo tenga una consulta, en la lista quedan solo las coincidencias. La consulta empieza desde dos caracteres. La búsqueda se suma a la pestaña, al modo y al filtro: busca entre los diálogos que se muestran en ese momento.
+
+La arroba antes de un username es opcional: «@luis» y «luis» dan el mismo resultado.
+
+El orden es: primero las coincidencias exactas, después las que empiezan con la consulta, después las parecidas. Las parecidas cubren los errores de tipeo. Si introduce un Telegram ID completo, esa persona queda fijada como primera fila. Entre coincidencias igual de buenas quedan más arriba las personas con las que habló hace poco.
+
+Se muestran las primeras 50 coincidencias. Si la persona que busca no está entre ellas, precise la consulta: añada el apellido o introduzca el Telegram ID completo.
+
+### Modos de la lista de chats
+
+El botón redondo «Filtros», arriba a la derecha sobre la búsqueda, abre un menú con cinco modos. Siempre hay exactamente un modo activo. Mientras esté elegido un modo distinto de «Todos los chats», sobre la lista hay una barra con su nombre; en «No leídos» dice «Sólo chats sin leer». La cruz de esa barra devuelve todos los chats.
+
+| Modo | Qué muestra |
+| --- | --- |
+| Todos los chats | todos los diálogos del bot |
+| No leídos | diálogos con mensajes entrantes sin leer |
+| IA | diálogos que lleva ahora el operador con IA |
+| Agente | diálogos que el operador con IA no lleva ahora |
+| Bloqueados | suscriptores que bloquearon el bot |
+
+### Filtros rápidos del embudo
+
+Sobre la lista hay una franja de filtros rápidos del embudo: `All`, `Reg`, `FD`, `RD`, `Deposits` y cortes por
+monto de depósitos. Qué significa cada uno se describe en [Filtros](/es/filters).
+
+En el teléfono la búsqueda, las pestañas y los filtros suben mientras desplaza la lista hacia abajo, y vuelven
+si tira de ella un poco hacia atrás.
+
+### Filtros guardados
+
+En la misma franja se muestran los filtros guardados de ese bot. Los favoritos están marcados con una estrella y van primero. El botón al final de la fila abre el constructor de condiciones, el mismo que se usa para los [suscriptores](/es/subscribers): arme cualquier condición (por país, eventos del [tracker](/es/tracker), monto de depósitos y así) y aplíquela a la lista de chats. Sobre la lista aparece una barra con el número de condiciones: al pulsarla se abre de nuevo el constructor, la cruz quita el filtro. Más sobre ellos en [Filtros](/es/filters).
+
+Un filtro guardado se gestiona desde la propia franja: haga clic derecho sobre él, o manténgalo pulsado en el teléfono, y se abre un menú con «Cambiar nombre», «Agregar a favoritos» y «Eliminar». El mismo gesto sobre la plaquita `All` abre «Editar filtros» con la lista de todos los guardados a la vez, cómoda para limpiarlos y marcar favoritos. El menú se abre al operador y a los roles superiores.
+
+El modo de la lista se suma al resto de la selección, mientras que un filtro rápido, uno guardado y uno propio se reemplazan entre sí: hay exactamente uno de los tres activo a la vez.
+
+El filtro guardado elegido queda en la dirección de la página: se mantiene al abrir y cerrar un diálogo o al recargar la página, y viaja en un enlace a la lista. Si un compañero elimina el filtro con el que está abierta la lista, la lista vuelve a `All` y aparece el aviso «Filtro eliminado». Si el filtro no se eliminó, pero dejó de estar disponible para usted, la lista también vuelve a `All` y el aviso dice «El filtro ya no está disponible».
+
+Si la lista no se puede mostrar con el filtro elegido, por ejemplo porque el filtro guardado ya se eliminó, en lugar de los chats aparecen el motivo y el botón «Restablecer filtro». El botón devuelve la lista a `All`, al modo «Todos los chats» y a la pestaña `All chats`.
+
+### Pestañas All chats, My chats y Unassigned
+
+Cuando el bot [distribuye los diálogos](/es/bot-settings#distribución-de-chats), sobre la lista aparecen tres pestañas:
+
+| Pestaña | Qué muestra |
+| --- | --- |
+| All chats | todos los diálogos del bot |
+| My chats | los diálogos asignados a usted. El número de al lado indica cuántos están sin leer |
+| Unassigned | los diálogos sin operador asignado |
+
+El modo de la lista, los filtros rápidos y los guardados funcionan dentro de la pestaña elegida. Un controlador y los roles superiores pueden abrir los diálogos de otra persona: la flecha al final de la fila de pestañas muestra los operadores y cuántos diálogos tiene cada uno.
+
+Si un gerente [limitó lo que ve el operador](/es/bot-settings#distribución-de-chats), la pestaña All chats de un operador muestra solo los diálogos disponibles para él. Con «Solo los asignados a él» no hay pestañas: la lista contiene los diálogos asignados al operador.
+
+## Abrir un diálogo
+
+Abra un chat de la lista para cargar el historial de mensajes. Abrirlo no quita el estado de no leído: el diálogo sigue sin leer hasta que un operador, el embudo o el operador con IA responde al suscriptor, así el equipo ve qué diálogos aún esperan respuesta. Un diálogo con mensajes no leídos se abre en la línea «Mensajes no leídos»: todo lo que está debajo aún no tiene respuesta. Un mensaje del operador con el motivo «Telegram no ha confirmado el envío» también cuenta como respuesta: Telegram puede entregarlo más tarde. Las difusiones no quitan el estado de no leído. El botón con la flecha hacia abajo vuelve a los últimos mensajes.
+
+Pulse el nombre del suscriptor en la cabecera del diálogo para abrir su ficha. En una pantalla ancha está junto al diálogo y se abre con él, en una estrecha queda encima del diálogo. Una ficha cerrada a mano sigue cerrada también en los diálogos siguientes, hasta que cambie de bot o salga de la sección.
+
+El menú «⋮» de la cabecera reúne las acciones sobre el diálogo: «Traducir al español», «Traducción automática al enviar», «Idioma: detectar automáticamente», «Mover al bloque», «Seleccionar mensajes», «Bloquear usuario» y «Eliminar». El conjunto de opciones depende del rol y del bot.
+
+Si en la conversación todavía no hay mensajes, el diálogo muestra «Aún no hay mensajes...».
+
+### Ficha del suscriptor
+
+La ficha reúne todo lo que se sabe de la persona más las acciones que usted puede tomar. Debajo del nombre están los botones «Mover al bloque» y «Bloquear usuario»; el gerente y los roles superiores tienen además «Más», con «Eliminar» dentro. Eliminar borra todos los mensajes, variables y la pertenencia a listas, y no se puede deshacer.
+
+Más abajo están las secciones:
+
+- **Notas.** Un texto de hasta 1000 caracteres sobre el suscriptor. Lo ven todos los que tienen acceso al diálogo, el suscriptor no lo ve. Se agrega y se cambia con el lápiz de la parte superior de la ficha.
+- **Etiquetas.** Las [etiquetas](/es/tags) del suscriptor: se pueden poner y quitar desde aquí mismo. Si hay muchas etiquetas, la lista tiene búsqueda.
+- **Diálogo.** El operador asignado, quién lleva el diálogo, última actividad, si el suscriptor bloqueó el bot y cuándo, si un administrador lo bloqueó, y si alguna vez respondió al bot.
+- **Embudo.** El bloque del [editor de flujos](/es/constructor) en el que está el suscriptor.
+- **Fuente de tráfico.** Campaña, tipo de fuente, parámetro start, Click ID y el país del suscriptor, el mismo por el que selecciona la condición «País» de los [filtros](/es/filters). Si el clic tiene país, dispositivo, UTM source, FB Campaign, FB Adset, FB Ad ID o sub1-sub5, esas filas van a continuación, el país del clic como la fila «País del clic».
+- **Depósitos.** Fecha de registro, primer depósito y su fecha, importe de depósitos, depósito repetido, número de conversiones. La fila «Eventos» abre la lista de eventos del suscriptor.
+- **Contacto.** Nombre, username, Telegram ID, idioma de Telegram, fecha de suscripción.
+- **Tracker.** Fuente, dispositivo, versión del SO, último evento y `trader_id`: todo lo que envió el tracker.
+- **Uso de IA.** Cuántos tokens y respuestas del [operador con IA](/es/ai-operator) consumió este diálogo.
+
+Para copiar el username, el Telegram ID, el Click ID, el parámetro start, `trader_id` o los datos del clic, pulse la fila.
+
+La fila «Lleva el diálogo» nombra a quien responde al suscriptor ahora: el nombre del operador y el momento en que tomó la conversación, «Operador de IA» si la lleva la IA, o «Pasado a manual» si la IA se detuvo y el diálogo todavía no tiene operador.
+
+Las filas de las secciones «Diálogo», «Embudo», «Depósitos» y «Contacto» y las filas principales de la sección «Fuente de tráfico» están siempre presentes: si no hay valor, aparece un guion. Los detalles del clic y las filas de la sección «Tracker» aparecen solo cuando existen esos datos.
+
+Al final de la ficha hay tres pestañas con los adjuntos de la conversación: «Media» (fotos, videos, GIF y videomensajes), «Archivos» (documentos y audio) y «Voz». Pulse una foto o un video para abrirlo a pantalla completa y pasar a los demás.
+
+<Note>Un operador anónimo ve los datos del suscriptor enmascarados. La fila «Solicitar la divulgación de datos» de la sección «Contacto» envía una solicitud a un gerente, y en ella hay que indicar el motivo. Una vez aprobada, los datos reales se abren por 15 minutos. El gerente atiende esas solicitudes en la sección «Solicitudes de divulgación», más en [Configuración](/es/settings).</Note>
+
+### Operador asignado
+
+La fila «Operador asignado» del apartado «Diálogo» muestra el operador al que pertenece el diálogo o «Sin asignar». No es lo mismo que «Lleva el diálogo»: cualquier operador puede responder al suscriptor y el asignado no cambia.
+
+Un controlador y los roles superiores eligen al operador asignado en la lista o lo quitan. Un operador solo puede cambiarlo en su propio diálogo y solo si la [configuración del bot](/es/bot-settings#distribución-de-chats) lo permite. El cambio se ve en la conversación en una línea aparte.
+
+## Responder a un suscriptor
+
+El campo de entrada está al final del diálogo. En la computadora Enter envía el mensaje y Shift+Enter agrega un salto de línea. En el teléfono Enter agrega un salto de línea y el mensaje se envía con el botón. Un mensaje enviado aparece en la conversación de inmediato. Un texto escrito y no enviado no se guarda: si abre otro diálogo o vuelve a la lista, el campo de entrada queda vacío y sigue vacío cuando usted abre este de nuevo. Los operadores escriben texto simple: en el campo de respuesta no hay formato enriquecido (encabezados, tablas, listas), eso se configura en el [editor de flujos](/es/constructor) y en las [difusiones](/es/broadcasts).
+
+Si no se puede escribir al suscriptor, en lugar del campo de entrada está el motivo. «Bloqueado»: el suscriptor bloqueó el bot. «Aún no ha respondido al bot»: son las personas que llegaron por una solicitud de unión a un canal y nunca escribieron al bot, y Telegram permite escribirles solo después de su respuesta. En cuanto la persona escribe, el campo se abre por sí solo. «El bot no está disponible en Telegram»: un problema con el bot mismo. Si un administrador bloqueó al suscriptor, en lugar del campo está el botón «Desbloquear». Mientras no se puede escribir, el menú del mensaje no tiene «Responder» ni «Enviar de nuevo». El envío tampoco está disponible cuando el saldo de la empresa se agotó (la recarga está en [Facturación](/es/billing)).
+
+### Firma del operador
+
+Cada mensaje enviado a mano lleva junto a la hora el nombre de quien lo escribió. En equipos con varios operadores se ve de inmediato en la conversación quién respondió qué. Los mensajes del bot no llevan firma, y la respuesta del operador con IA lleva ahí el icono de IA.
+
+## Menú del mensaje
+
+Haga clic derecho en un mensaje para abrir las acciones sobre él, en el teléfono se abren al tocarlo. El conjunto de opciones depende del mensaje:
+
+- **Enviar de nuevo.** Aparece en un mensaje del operador que no se envió y envía otra vez el mismo texto y adjuntos. Si el mensaje sale, aparece al final de la conversación y el que no se envió desaparece. La opción no aparece cuando enviar de nuevo no cambiaría nada: el mensaje es demasiado largo, el archivo es demasiado grande o ya no existe, el texto tiene un error de formato. Un mensaje que el suscriptor recibió solo en parte no tiene esta opción: enviarlo de nuevo le haría llegar otra vez la parte que ya tiene. Tampoco la tiene un mensaje con el motivo «Telegram no ha confirmado el envío»: Telegram puede entregarlo más tarde, y el suscriptor recibiría dos mensajes iguales.
+- **Responder.** Sobre el campo de entrada aparece una cita, que sale junto con la respuesta. Lo mismo hace un doble clic junto al mensaje, y en el teléfono deslizar el mensaje hacia la izquierda.
+- **Copiar.** Copia el texto del mensaje al portapapeles. Si hay una parte del texto seleccionada, la opción se llama «Copiar el texto seleccionado».
+- **Copiar multimedia** y **Descargar.** Copia la imagen o guarda el archivo del mensaje en su dispositivo.
+- **Traducir.** Traduce ese mensaje a su idioma dentro de la conversación, «Mostrar original» devuelve el original. Disponible cuando el operador con IA y la traducción están activados.
+- **Seleccionar.** Activa la selección de varios mensajes. Los elegidos se pueden copiar o eliminar a la vez, y en la computadora también descargar: clic derecho, «Descargar lo seleccionado». En el teléfono la activa una pulsación larga en el mensaje.
+- **Eliminar.** Elimina su mensaje para el suscriptor. En el diálogo queda atenuado, con un icono de papelera. Un mensaje con el motivo «Telegram no ha confirmado el envío» no tiene esta opción.
+
+## Medios
+
+El botón del clip adjunta archivos. También puede arrastrar un archivo al diálogo o pegarlo desde el portapapeles. Se abre una ventana con los archivos elegidos: allí se cambia su orden arrastrándolos, se quitan los que sobran y se escribe la leyenda. Se admiten los mismos tipos que en el [editor de flujos](/es/constructor) y las [difusiones](/es/broadcasts).
+
+| Tipo | Particularidades |
+| --- | --- |
+| Foto | se agrupa en un álbum |
+| Video | se agrupa en un álbum |
+| Videomensaje | sale como mensaje aparte, sin leyenda |
+| Mensaje de voz | sale como mensaje aparte |
+| Audio | sale como mensaje aparte |
+| Documento | PDF, TXT, CSV y sonido WAV, FLAC, AAC, AMR; se agrupa en un álbum con otros documentos |
+| Álbum | hasta 10 fotos y videos en una cuadrícula o hasta 10 documentos |
+
+<Warning>
+Telegram impone reglas de agrupación y la plataforma las respeta:
+
+- En un álbum caben hasta 10 fotos y videos. Se envían en el orden en que están en la ventana.
+- Un mensaje de voz y un videomensaje siempre salen como un mensaje aparte y no se combinan con nada.
+- El audio no va en un álbum con fotos y videos, sale en su propio mensaje.
+- Los documentos no van en un álbum con fotos, videos y audio. Si se eligen juntos, salen en mensajes aparte y la leyenda se queda en el primero. Un archivo grande tarda más en subirse, por lo que el mensaje siguiente puede llegar antes.
+- Un videomensaje no tiene leyenda. Si escribe una, el video sale como un video normal.
+- Un documento llega con el nombre de su archivo; un nombre demasiado largo se acorta a 64 caracteres. En el nombre de un archivo enviado por un bot, Telegram reemplaza por espacios signos como №, las comillas, las rayas y los emojis.
+- Para enviar un video como videomensaje o un archivo de audio como mensaje de voz, use el menú «⋮» de esa ventana cuando hay un solo archivo. Como mensaje de voz sale solo el audio OGG/Opus, para el resto elija «Audio».
+</Warning>
+
+Un mensaje admite como máximo 100 archivos: un archivo que supere ese número no se sube.
+
+La longitud del texto y de la leyenda está limitada por Telegram: 4096 caracteres sin adjunto y 1024 caracteres junto con uno. El límite tiene contador y al superarlo el envío se bloquea. La mayoría de los emoji cuentan como un carácter; algunos (banderas, emoji con tono de piel, emoji combinados) cuentan como dos o más.
+
+No hace falta esperar a que termine la carga antes de enviar: pulse «Enviar», el mensaje aparece en la conversación y sale cuando el archivo se haya subido. El siguiente texto, escrito después, sale de inmediato, sin esperar a un archivo grande. Si la carga se interrumpió, el mensaje lleva un icono rojo y en su menú está «Enviar de nuevo».
+
+## Variables en los mensajes
+
+En un mensaje manual y en las plantillas puede usar [variables](/es/variables) entre llaves dobles. Los valores se sustituyen con los datos del suscriptor en el momento del envío. Los nombres de las variables están siempre en inglés y no se traducen.
+
+- `{{ first_name }}`, `{{ last_name }}`, `{{ full_name }}` el nombre del suscriptor
+- `{{ username }}` el username en Telegram
+- `{{ user_id }}`, `{{ telegram_id }}` identificadores
+- `{{ tag }}` el valor del enlace de inicio del bot (`t.me/bot?start=...`)
+- `{{ created_at }}` fecha de suscripción
+- `{{ date_of_birth }}` fecha de nacimiento
+- `{{ click_id }}` identificador del clic para la atribución
+- `{{ event.<campo> }}` campos del último postback, por ejemplo `{{ event.trader_id }}` el identificador de la cuenta en el socio
+
+<Info>Si el campo está vacío para ese suscriptor, la variable se sustituye por una cadena vacía y el mensaje se envía igualmente.</Info>
+
+## Plantillas de respuesta
+
+Las respuestas frecuentes conviene guardarlas como plantillas e insertarlas listas. Hay dos formas de insertar una plantilla.
+
+### Con «/» en el campo de entrada
+
+Empiece el mensaje con `/` y sobre el campo se abre la lista de plantillas que coinciden. Las flechas arriba y abajo eligen una plantilla, Enter o Tab la insertan, Esc oculta la lista. Primero van las coincidencias exactas del atajo y las plantillas que usa más seguido. Solo el texto reemplaza el `/atajo` inicial, y lo que haya escrito después se conserva. Una plantilla con adjunto abre la ventana con los archivos y su texto pasa a ser la leyenda.
+
+### Desde el panel de plantillas
+
+El botón con la barra inclinada junto al campo de entrada abre el panel. Desde allí una plantilla se inserta con un clic, y allí mismo los operadores crean, editan y eliminan plantillas y carpetas: se crean en el menú «⋮» del panel («Nueva plantilla», «Nueva carpeta») y se editan y eliminan con un clic derecho en la plantilla o la carpeta, en el teléfono con una pulsación larga. Una plantilla del panel reemplaza el texto escrito en el campo, Ctrl+Z lo devuelve.
+
+Una plantilla consta de un atajo (por ejemplo `/dep`), un nombre opcional, texto y un adjunto (foto, video, documento o álbum). El icono de la fila muestra qué hay dentro: texto, foto, video, mensaje de voz o documento.
+
+- **Variables.** Los tokens `{{ ... }}` dentro de una plantilla funcionan igual que en un mensaje normal y se sustituyen al enviar. En el autocompletado la plantilla activa muestra una vista previa con los valores ya sustituidos, si su texto tiene variables.
+- **Longitud.** Al texto de una plantilla se aplica el mismo límite que a un mensaje: 4096 caracteres sin adjunto y 1024 caracteres junto con uno. El campo de texto tiene contador y una plantilla que supera el límite no se guarda. Mientras un archivo se está subiendo, la plantilla solo se puede guardar cuando termine la subida.
+- **Carpetas.** Las plantillas se ordenan en carpetas. Eliminar una carpeta no toca las plantillas, simplemente quedan sin carpeta.
+- **Orden.** En la lista de «/» las plantillas usadas hace poco y con frecuencia suben al principio. En el panel el orden se cambia con «Orden» en el menú «⋮».
+- **Acceso.** Los operadores y los roles superiores pueden crear y editar plantillas.
+
+## Respuesta manual y operador con IA
+
+Cuando un suscriptor está en un bloque de diálogo con IA, en la cabecera de la conversación está el icono de IA. Púlselo para ver el estado del operador con IA.
+
+- **El agente de IA responde automáticamente.** La IA lleva el diálogo.
+- **Usted está gestionando esta conversación: la IA está en pausa.** En cuanto envía un mensaje a mano, la conversación pasa a usted y la IA deja de responder.
+- **Otro operador lleva el diálogo, la IA está en pausa.** Un colega tomó la conversación. Puede liberarla con el mismo botón, y el nombre de quien lleva el diálogo está en la fila «Lleva el diálogo» de la ficha.
+- **Diálogo pasado a manual, la IA se detuvo.** La IA llegó a su límite de respuestas y se detuvo sola, y el diálogo no tiene operador. Ese diálogo espera a una persona: sin la respuesta de un operador el suscriptor no recibe nada más. Los límites de respuestas se configuran en [Operador con IA](/es/ai-operator).
+
+Para devolver la conversación a la IA, pulse el icono de IA en la cabecera y elija «Devolver a la IA». La IA responderá al siguiente mensaje del suscriptor. Por sí sola, sin un mensaje entrante, no escribirá.
+
+En el menú «⋮» de la cabecera y en la ficha del suscriptor está «Mover al bloque». Si ahora no se puede escribir al suscriptor, el motivo está sobre la lista de bloques. El bloque se ejecutará, pero sus mensajes no llegarán mientras el suscriptor bloquee el bot, nunca le haya respondido o el bot no esté disponible en Telegram. Un suscriptor bloqueado por un administrador sí los recibe. En la lista de bloques elija uno: un bloque normal envía su contenido, un bloque de diálogo con IA entrega la conversación a la IA y el modo manual se libera. Un bloque «Condición» no envía ningún mensaje propio, elige a dónde llevar al suscriptor según sus datos: si ninguna rama coincidió y no hay rama por defecto, no hay traslado, el suscriptor se queda en el bloque anterior, el diálogo se queda con usted y la plataforma responde que el bloque no lo envió a ninguna parte. Las ramas y la rama por defecto se configuran en el [editor de flujos](/es/constructor). Solo se listan los bloques activos: un bloque de reserva en el tipo «Draft» no se ofrece, y no puede mover a un suscriptor a él hasta cambiarlo a un tipo activo.
+
+## Traducción de mensajes
+
+Si el operador con IA está activado para el bot y la traducción está permitida en su configuración, en el diálogo aparecen las herramientas de traducción. La función es común a toda la empresa y se configura en la [configuración del operador con IA](/es/ai-operator).
+
+- **Toda la conversación.** «Traducir al español» en el menú «⋮» de la cabecera traduce la conversación a su idioma. Los mensajes nuevos y los que se cargan al desplazarse hacia arriba también se traducen, incluso después de recargar la página. Para volver a como estaba, pulse «Mostrar original» en la barra sobre la conversación.
+- **Un mensaje concreto.** En el [menú del mensaje](#menú-del-mensaje) «Traducir» traduce solo ese.
+- **Un mensaje saliente antes de enviarlo.** Con su respuesta escrita, pulse «Traducir» en el campo de entrada: el texto cambia por su traducción al idioma del suscriptor, y usted puede revisarlo y enviarlo. Si la traducción cambió números o variables, aparece una advertencia: revise el texto antes de enviarlo.
+- **Traducción automática al enviar.** Una opción del menú «⋮», con una marca cuando está activada: cada mensaje suyo se traduce al idioma del suscriptor al enviarlo. Los emojis, los números y los enlaces sin palabras salen tal cual. El campo de entrada vacío recuerda que la traducción automática está activada: «Traducción automática» o, si el idioma está fijado, «Traducción al español». El mensaje aparece en la conversación de inmediato y cambia por su traducción, y el campo de entrada queda libre para el siguiente. Si la traducción falló, supera el límite de Telegram o cambió números o variables, el mensaje se queda en la conversación con un icono rojo y el motivo. En su menú están «Enviar de nuevo» y «Enviar tal como está escrito», sin traducción.
+- **Idioma de los salientes.** Debajo de «Traducción automática al enviar» está «Idioma: detectar automáticamente»: el idioma se toma de los últimos mensajes del suscriptor. Si todavía no escribió nada o sus mensajes no dejan claro el idioma, la mensajería le pide elegir el idioma y no envía nada al azar. Pulse la opción para fijar un idioma: vale para todos los chats de este bot en su navegador, tanto para la traducción automática como para la traducción antes de enviar. La traducción antes de enviar también fija para el bot el idioma que detectó: si sus suscriptores escriben en idiomas distintos, preste atención a esta línea.
+
+Un mensaje traducido por separado queda marcado y el original siempre se puede recuperar.
+
+Una traducción que falla por culpa del modelo no se cobra: el modelo no respondió, cortó la respuesta o cambió números o variables.
+
+## Eventos en la conversación
+
+Además de los mensajes, en el hilo aparecen los eventos de sistema del suscriptor como plaquitas compactas. Ayudan a entender el contexto sin salir del diálogo:
+
+- **Registro**, **Depósito**, **Depósito recurrente**, **Retiro**, **RevShare**, **Confirmación de email** son eventos del [tracker](/es/tracker).
+- **Solicitud de unión**, **Solicitud aprobada**, **Salió del canal**, **Desbloqueó el bot**, **Bloqueó el bot**, **Reacción**, **Estado cambiado** son eventos propios de Telegram. En una salida que hizo un administrador o el propio Telegram, al texto de la plaquita se añade «eliminado por un administrador» o «eliminado por Telegram».
+
+Los eventos de sistema no cambian la vista previa del chat, no lo suben al principio de la lista y no afectan al contador de no leídos.
+
+## Estados de entrega
+
+Si Telegram no aceptó un mensaje saliente, junto a él hay un icono rojo. Púlselo para ver el motivo. Allí mismo está «Enviar de nuevo», si repetir puede ayudar.
+
+| Motivo | Qué significa |
+| --- | --- |
+| El suscriptor bloqueó el bot | el bot ya no puede escribirle |
+| El suscriptor aún no ha respondido al bot | llegó por una invitación, pero la ventana para el primer mensaje se cerró; podrá escribirle cuando él responda |
+| El archivo de medios no está disponible | el adjunto se eliminó, súbalo de nuevo y envíe |
+| El mensaje es demasiado largo para Telegram | acorte el texto |
+| El archivo es demasiado grande | Telegram no acepta un archivo de este tamaño, suba un archivo más pequeño |
+| Error de marcado | revise el formato |
+| El bot no está disponible en Telegram | un problema con el bot mismo |
+| Error de envío | Telegram lo rechazó y no dio un motivo de esta lista |
+| Límite de Telegram | una restricción temporal de frecuencia, repita el envío |
+| El suscriptor recibió solo una parte del mensaje | el comienzo del mensaje ya le llegó al suscriptor, envíe por separado lo que falta |
+| Telegram no ha confirmado el envío | BotFlow no sabe si el mensaje llegó al suscriptor. Telegram puede entregarlo más tarde, así que no lo envíe de nuevo: el suscriptor podría recibir dos mensajes iguales |
+| El suscriptor recibió solo una parte del mensaje. Telegram no ha confirmado el envío | el comienzo del mensaje ya le llegó al suscriptor, y BotFlow no sabe si llegó el resto |
+
+Un mensaje no enviado se queda en la conversación, pero no pasa a ser el último mensaje del diálogo ni altera el contador de no leídos. En el [menú del mensaje](#menú-del-mensaje), «Enviar de nuevo» envía otra vez el mismo texto y adjuntos, y «Eliminar» lo quita.
+
+Un mensaje del operador con el motivo «Telegram no ha confirmado el envío» se comporta como uno enviado: pasa a ser el último mensaje del diálogo, quita el estado de no leído y pone en pausa al operador con IA. No se puede enviar de nuevo: si Telegram lo entrega más tarde, el suscriptor lo recibiría dos veces. Tampoco se puede eliminar: Telegram no respondió al envío, y BotFlow no puede quitar el mensaje del chat del suscriptor. Los mensajes del embudo y las respuestas del operador con IA pueden tener el mismo motivo; no cambian la vista previa ni el contador de no leídos. No mueva al suscriptor al mismo bloque con «Mover al bloque»: el mensaje del bloque saldría otra vez.
+
+Si BotFlow no aceptó el mensaje, se queda en la conversación con un icono rojo y el motivo hasta que usted recargue la página.
+
+Si no llega respuesta al envío, por ejemplo porque se cortó la conexión, el mensaje también se queda en la conversación con un icono rojo y el motivo «Telegram no ha confirmado el envío». «Enviar de nuevo» en su menú envía el mismo mensaje: si el primer envío sí llegó, el suscriptor no recibe un segundo mensaje. Si no hay conexión ya antes de pulsar el botón de envío, no se envía nada y el texto queda en el campo de entrada.
+
+Si un mensaje con este motivo no tiene «Enviar de nuevo», es Telegram quien no respondió, y no se puede enviar de nuevo.
+
+## Difusiones en un diálogo
+
+Los mensajes de las [difusiones](/es/broadcasts) masivas también se ven en la conversación, marcados como difusión. No se pueden eliminar ni editar desde el diálogo, porque es contenido de una difusión enviado automáticamente. Los mensajes manuales de un operador sí se pueden eliminar. Las difusiones no cuentan como el último mensaje del diálogo y no afectan al contador de no leídos.
+
+Los mensajes con formato enriquecido (encabezados, listas, tablas) se muestran en la conversación con ese formato, tal como los ve el suscriptor en Telegram.
+
+## Eliminar su propio mensaje
+
+Un operador puede retirar su mensaje saliente desde el [menú del mensaje](#menú-del-mensaje), la opción «Eliminar». El mensaje se elimina para el suscriptor y en el diálogo queda atenuado, con un icono de papelera.
+
+<Warning>Telegram permite eliminar un mensaje del lado del suscriptor dentro de las 48 horas posteriores al envío. Más tarde el menú del mensaje no tiene «Eliminar».</Warning>
+
+Su propio mensaje lo elimina su autor. El mensaje de un colega o de la IA lo puede eliminar un miembro con el rol de gerente o superior. Los mensajes de difusiones no se pueden retirar, y un mensaje con el motivo «Telegram no ha confirmado el envío» no se puede eliminar.
+
+## Chats de las cuentas de Telegram
+
+En una [cuenta de Telegram](/es/telegram-accounts), la sección «Mensajes» muestra sus chats privados con personas: su equipo los lee y responde en nombre de la cuenta de Telegram. La lista de chats, la búsqueda, el diálogo, la ficha del interlocutor, el campo de respuesta y el menú del mensaje funcionan como con los bots. Las diferencias:
+
+- **Filtros.** Hay tres modos, como en Telegram: «Todos los chats», «No leídos» y «Chats archivados». Los chats del archivo de Telegram no forman parte de «Todos los chats» ni del contador de no leídos, pero la búsqueda los encuentra. Los filtros rápidos del embudo, los filtros guardados y el constructor de condiciones son los mismos que en los bots, sin los campos para los que la cuenta no tiene datos; más en [Filtros](/es/filters#en-una-cuenta-de-telegram).
+- **Solo la conversación.** No hay operador con IA, traducción, botón «Mover al bloque» ni eliminación del suscriptor. El botón «Bloquear usuario» bloquea al interlocutor en el propio Telegram, vea [Bloqueo del interlocutor](/es/telegram-accounts#bloqueo-del-interlocutor). La ficha contiene la nota, las etiquetas del interlocutor, la última actividad, «Operador asignado», «Lleva el diálogo», «Usuario bloqueado», el contacto con la fecha de suscripción, el Click ID y el país, el bloque «Depósitos» y las pestañas «Media», «Archivos» y «Voz». La fecha de suscripción aquí es el momento en que BotFlow registró el chat por primera vez: en los chats encontrados al conectar la cuenta de Telegram, es la hora de la conexión.
+- **Responder.** Los mensajes se envían como texto y con adjuntos, con o sin respuesta a un mensaje concreto. Las plantillas funcionan como con los bots, también las que llevan adjuntos.
+- **«Escribiendo».** Mientras un miembro del equipo escribe una respuesta, el interlocutor ve en Telegram que la cuenta de Telegram está escribiendo. Cuando el interlocutor escribe o graba audio, se ve arriba del chat y en la lista de chats.
+- **Lectura.** Como en los bots, un chat sigue sin leer hasta que alguien responde al interlocutor. A diferencia de los bots, una respuesta con el motivo «Telegram no ha confirmado el envío» no quita el estado de no leído. Cuando Telegram confirma el envío de la respuesta de un miembro del equipo, los mensajes del interlocutor se marcan como leídos también en el propio Telegram, y las marcas de verificación de sus mensajes muestran si el interlocutor los leyó. Más detalles en [Lectura](/es/telegram-accounts#lectura).
+- **Ritmo de envío.** Telegram limita la frecuencia de los mensajes, por eso entre los mensajes de una cuenta de Telegram hay una pausa, y a los chats donde el interlocutor aún no escribió los mensajes salen con menos frecuencia.
+- **Historial.** Los mensajes más antiguos se cargan desde Telegram cuando desplaza el chat hacia arriba. Los archivos se descargan desde Telegram cuando se abren.
+- **Llamadas.** Las llamadas se ven como una línea en la conversación, no se puede llamar desde BotFlow. Las llamadas no cambian el estado de no leído: una llamada perdida no deja el chat sin leer.
+
+Los motivos de «No enviado» de las cuentas de Telegram son propios; están en [Cuentas de Telegram](/es/telegram-accounts#por-qué-un-mensaje-no-se-envió).
+
+## Qué sigue
+
+<Columns cols={2}>
+  <Card title="Operador con IA" icon="robot" href="/es/ai-operator">
+    Cómo configurar las respuestas automáticas y cuándo una persona toma la conversación.
+  </Card>
+  <Card title="Difusiones" icon="bullhorn" href="/es/broadcasts">
+    Mensajes masivos a una audiencia seleccionada.
+  </Card>
+  <Card title="Editor de flujos" icon="diagram-project" href="/es/constructor">
+    Bloques y lógica del embudo que llevan al suscriptor hasta un operador.
+  </Card>
+  <Card title="Tracker" icon="chart-line" href="/es/tracker">
+    Fuentes de tráfico y los eventos por los que se filtra la lista de chats.
+  </Card>
+  <Card title="Cuentas de Telegram" icon="circle-user" href="/es/telegram-accounts">
+    Conversar con personas en nombre de una cuenta de Telegram normal.
+  </Card>
+</Columns>

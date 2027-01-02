@@ -1,0 +1,242 @@
+---
+title: "Domains and proxies"
+description: "Your own domains for tracking links and landings, and proxies for sending events to Facebook CAPI."
+icon: "globe"
+---
+
+Domains and proxies are needed by campaigns with the **Facebook Ads** source. A domain serves the tracking links
+and landings, while a proxy delivers conversion events to Facebook. Campaigns with the Telegram source or an invite
+link do not need them.
+
+Both sections live in the "Tracker" section; in its horizontal menu they are the "Domains" and "Proxies" tabs.
+Everyone with tracker access sees them and picks a domain and a proxy for a campaign from all of the company's
+domains and proxies, whoever added them. The owner and administrators with tracker access manage every domain
+and proxy. A buyer and a team lead buyer add their own, and check, edit and delete only the ones they added.
+
+## Domains
+
+Your own domains are needed for tracking links and landings. Without a connected domain the tracking links of
+Facebook campaigns do not work: the link in the ad goes through your domain, leads to the landing and on into the
+bot.
+
+Each domain is connected in one of two modes. The choice depends on where you keep DNS.
+
+<Columns cols={2}>
+  <Card title="Manual (CNAME)" icon="wrench">
+    You create the CNAME record at your own DNS provider. BotFlow checks the record and activates the domain. If your own proxy or CDN other than Cloudflare sits in front of the domain, BotFlow sees the proxy's address instead of the visitor's, and click country, unique clicks, Proxy / VPN and the data sent to Facebook CAPI become inaccurate.
+  </Card>
+  <Card title="CF API" icon="cloud">
+    BotFlow creates the record in your Cloudflare through the API token, and for a new root domain the zone too. The SSL mode changes only for this domain, BotFlow leaves the other sites of the zone alone. The token is connected once in "Settings → Cloudflare".
+  </Card>
+</Columns>
+
+### Connecting a domain
+
+<Steps>
+  <Step title="Add the domain" icon="globe">
+    Press "Add domain", enter a root domain (for example, `example.com`) or a subdomain (`track.example.com`) and choose the mode. The CF API mode is available only when a Cloudflare API token is connected. If the root domain already has A, AAAA or CNAME records (for example, a website runs on it), BotFlow leaves them alone and does not add the domain: take a subdomain, for example `track.example.com`.
+  </Step>
+  <Step title="Set up DNS" icon="server">
+    In **Manual** mode expand the domain row: the panel shows the exact CNAME record with the Source, Type and Target fields. Create it at your DNS provider. In **CF API** mode BotFlow creates the record itself. If the root domain is not in your Cloudflare yet, BotFlow creates a zone for it, and the panel shows the NS servers to set at the domain registrar.
+    <Warning>
+      Until the NS are changed, Cloudflare does not know the records of this domain. If a website or email already runs on the domain, move their records to Cloudflare before changing the NS. Turn off DNSSEC at the registrar before changing the NS.
+    </Warning>
+  </Step>
+  <Step title="Wait for the Active status" icon="circle-check">
+    In **CF API** mode BotFlow checks by itself that the domain opens and moves it to the "Active" status, usually within a few minutes. If the domain does not open, the row shows the reason and what to do. In **Manual** mode press "Check" after creating the CNAME. A CNAME propagates in 5-15 minutes, while changing NS servers at a registrar can take from a few minutes to a day.
+  </Step>
+</Steps>
+
+### Domain statuses
+
+Every domain has one of five statuses.
+
+| Status | What it means |
+|---|---|
+| **Active** | The domain is set up and ready to serve tracking links. |
+| **Awaiting DNS** | The domain waits for the NS change at the registrar (a new zone in CF API mode) or for the CNAME record (Manual mode). BotFlow checks the NS every 10 minutes; in Manual mode press "Check" after creating the CNAME. |
+| **Checking** | The record is created, and BotFlow checks that the domain opens. If something gets in the way, the row shows the reason. |
+| **Error** | The domain does not open. Expand the row to see the reason and what to do, fix it and press "Check". |
+| **Deleting** | The domain is being unlinked, and BotFlow deletes its record in your Cloudflare. |
+
+The "Check" button is on the domains and subdomains in the "Awaiting DNS", "Checking" and "Error" statuses. If a
+subdomain has an error, its root domain shows the mark "Problem with a subdomain" in the list.
+
+<Info>
+  Subdomains are grouped under their root domain. Expand the root's row to see the subdomains, their statuses,
+  reasons and the DNS instructions.
+</Info>
+
+### Reasons in the domain row
+
+| What the row shows | What to do |
+|---|---|
+| Error 525 | Cloudflare could not set up a secure connection with the BotFlow server. Add the permission `Zone / Config Rules / Edit` to the token and press "Check": the SSL mode changes for this domain only. |
+| Error 526 | The zone is in the SSL mode "Full (strict)". Add the permission `Zone / Config Rules / Edit` to the token and press "Check": the other sites of the zone stay as they are. |
+| Cloudflare shows a check | "Bot Fight Mode" or "Under Attack Mode" is on. In the in-app browser of Facebook or Instagram the check may fail. Turn them off for the zone or take a separate domain for tracking. |
+| Cloudflare is still issuing the certificate | For a new zone the certificate (Universal SSL) is issued in 15 minutes to a day. Nothing needs to be done. |
+| Certificate error on a second-level subdomain | The free Cloudflare certificate covers only the root domain and first-level subdomains. Take a subdomain like `track.example.com`. |
+| The token lacks a permission | Add the permission the row names to the same token and press "Check". How to do it is described below in "Adding a permission to a connected token". |
+| All Configuration Rules are taken | The Free plan has 10. Delete the ones you don't need in Rules → Configuration Rules and press "Check". |
+| The zone already has a record | Another record takes the name. Delete it in Cloudflare or choose another name. |
+| The BotFlow rule was changed | The BotFlow rule for the domain was changed in "Rules → Configuration Rules". Restore it or delete it, and press "Check". |
+| In 72 hours the domain did not move to the Cloudflare NS | Check the NS at the registrar and press "Check". |
+
+The "Settings" section is open only to the owner and the administrators of the company. So instead of the
+instructions a buyer and a team lead buyer see a request to turn to the owner or an administrator of the company: in
+the domain row when the Cloudflare token needs connecting or a new permission or the zone's Configuration Rules need
+a change, in the error messages about the token and its permissions, and in the add domain window when Cloudflare is
+not connected.
+
+<Warning>
+  A domain cannot be detached while it is used in a campaign or a landing or while it has connected subdomains.
+  Switch the campaign to another domain or delete the subdomains first. In **Manual** mode, after detaching, delete
+  the CNAME record in your DNS by hand. In **CF API** mode BotFlow deletes the record and the rule it created in
+  your Cloudflare itself; if that fails, the panel tells you what to delete by hand.
+</Warning>
+
+<Warning>
+  Do not turn on whole-page caching ("Cache Everything" in Cloudflare) on the tracking domain: for any Facebook
+  campaign with a landing, different visitors would get the same page with the same click ID, and the landing views
+  and button clicks would be counted wrong. A rule that overrides the Edge TTL caches the page even when BotFlow asks
+  not to cache it.
+</Warning>
+
+## Cloudflare API token
+
+The CF API mode creates zones and DNS records in your Cloudflare account automatically, so you don't write every
+record by hand. For that, connect an API token with limited rights once in "Settings → Cloudflare".
+
+<Steps>
+  <Step title="Create the token" icon="key">
+    Open `dash.cloudflare.com/profile/api-tokens`, press **Create Token** and choose **Custom token**.
+  </Step>
+  <Step title="Grant the rights" icon="shield-check">
+    The token needs these permissions:
+    <br />• `Zone / Zone / Read`
+    <br />• `Zone / Zone / Edit`
+    <br />• `Zone / DNS / Edit`
+    <br />• `Zone / Config Rules / Edit`
+    <br />• `Zone / Zone Settings / Read`
+    <br />In Account Resources choose `Include / All accounts`, and in Zone Resources `Include / All zones`.
+  </Step>
+  <Step title="Paste the token" icon="link">
+    Copy the token and paste it into the field on the integration page. Press "Connect". The token is used only to manage your domains and is never shown again.
+  </Step>
+</Steps>
+
+Once connected, the page shows the token's status and the time of the last check, and the list of permissions stays
+in the "Which permissions the token needs" block. The "Test connection" button re-checks the token, and "Disconnect"
+removes the integration.
+
+### Adding a permission to a connected token
+
+A token made by the old list of permissions may lack `Zone / Config Rules / Edit`. You don't need to connect the
+token again:
+
+<Steps>
+  <Step title="Open the token" icon="key">
+    In Cloudflare open My Profile → API Tokens (`dash.cloudflare.com/profile/api-tokens`) and press **Edit** next
+    to the token.
+  </Step>
+  <Step title="Add the permission" icon="shield-check">
+    Add a line with the missing permission and save the token.
+  </Step>
+  <Step title="Check the domain" icon="circle-check">
+    In BotFlow press "Check" on the domain.
+  </Step>
+</Steps>
+
+| Token status | What it means |
+|---|---|
+| **Active** | The token is valid and domains in CF API mode are managed automatically. If the token lacks a permission, the status does not change: the reason shows in the domain row. |
+| **Invalid** | The saved token cannot be read. Press "Disconnect" and connect the token again. |
+| **Token revoked** | Cloudflare disabled this token, for example it was deleted in Cloudflare. Press "Disconnect" and connect a new one. |
+
+<Note>
+  One Cloudflare API token is connected per company. If you disconnect it, the domains already created in CF API
+  mode stop being managed through the API but remain in your Cloudflare account.
+</Note>
+
+## Cloudflare zone settings that get in the way of tracking
+
+Some zone settings in Cloudflare get in the way of tracking links. The names are given as the Cloudflare dashboard
+writes them; the dashboard's menu changes from time to time, so a setting is easiest to find with the dashboard's
+search.
+
+- **"Bot Fight Mode" and "Under Attack Mode"** show visitors a check. In the in-app browser of Facebook or
+  Instagram it may fail. Turn on "Under Attack Mode" only while you are under attack.
+- **Caching.** Turn caching off for a tracking domain: "Cache Everything" in Page Rules and the rules in Cache
+  Rules. Otherwise different visitors may get the same answer.
+- **"Rocket Loader"** delays the loading of a page's scripts and may break a landing. Better turn it off for a
+  tracking domain.
+- **Second-level subdomains**, for example `a.track.example.com`. The free Cloudflare certificate (Universal SSL)
+  does not cover them, and the browser shows a certificate error. Take first-level subdomains, for example
+  `track.example.com`.
+- **The BotFlow record and rule.** In CF API mode BotFlow creates the domain's CNAME record in the zone and a rule
+  in Rules → Configuration Rules, their description starts with "BotFlow tracking domain". Do not delete or change
+  them, otherwise the domain stops opening.
+
+## Proxies
+
+The Facebook Conversions API (CAPI) does not accept events sent from server addresses. For conversion events to
+reach Facebook, the platform sends them through your proxy. A proxy is needed only by campaigns with the Facebook
+Ads source.
+
+### Adding a proxy
+
+Press "Add" and fill in the fields.
+
+<Columns cols={2}>
+  <Card title="Name" icon="tag">
+    A clear name you will recognise the proxy by in the list. For example, `DE residential #1`.
+  </Card>
+  <Card title="Type" icon="network-wired">
+    `HTTP / HTTPS` or `SOCKS5`.
+  </Card>
+  <Card title="Host and port" icon="server">
+    The proxy address and a port from 1 to 65535.
+  </Card>
+  <Card title="Login and password" icon="lock">
+    Optional. Fill them in if the proxy requires authorisation.
+  </Card>
+</Columns>
+
+### Checking a proxy
+
+The check button in a proxy row sends a test request and shows the result. It tells you the proxy works before you
+launch a campaign.
+
+| Status | What it means |
+|---|---|
+| **OK** | The proxy answered, and the latency in milliseconds is shown. |
+| **Timeout** | The proxy did not answer in time. |
+| **Not working** | The proxy returned an error or is unavailable. The error text is visible in the row. |
+| **Not checked** | The check has not been run yet. |
+
+<Tip>
+  One proxy can be reused in several Facebook campaigns. The proxy is chosen on the "Tracking" step when creating a
+  campaign, next to the domain and the FB Pixel. More about campaigns in [Tracker: overview](/en/tracker).
+</Tip>
+
+<Info>
+  A disabled proxy is marked in the list and is not used for sending. The list is filtered by status, and the search
+  goes by name or host.
+</Info>
+
+## What's next
+
+<Columns cols={2}>
+  <Card title="Tracker: overview" icon="chart-line" href="/en/tracker">
+    Clicks, conversions, traffic metrics and creating Facebook campaigns.
+  </Card>
+  <Card title="Postbacks and affiliates" icon="arrows-rotate" href="/en/postbacks">
+    Receiving events from affiliate networks and passing them to Facebook CAPI.
+  </Card>
+  <Card title="Landings" icon="browser" href="/en/landings">
+    Telegram clones and "Custom HTML" landings for Facebook traffic.
+  </Card>
+  <Card title="Team and settings" icon="users" href="/en/settings">
+    Roles, tracker access and connecting Cloudflare.
+  </Card>
+</Columns>

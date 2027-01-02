@@ -1,0 +1,243 @@
+---
+title: "Dominios y proxies"
+description: "Sus propios dominios para los enlaces de tracking y los landings, y proxies para enviar eventos a Facebook CAPI."
+icon: "globe"
+---
+
+Los dominios y los proxies los necesitan las campañas con la fuente **Facebook Ads**. Un dominio sirve los enlaces de
+tracking y los landings, mientras un proxy entrega los eventos de conversión a Facebook. Las campañas con la fuente Telegram
+o con un enlace de invitación no los necesitan.
+
+Las dos secciones viven en «Tracker»; en su menú horizontal son las pestañas «Dominios» y «Proxies». Las ve todo
+el que tiene acceso al tracker, y el dominio y el proxy de una campaña se eligen entre todos los dominios y proxies
+de la empresa, sin importar quién los añadió. El propietario y los administradores con acceso al tracker gestionan
+todos los dominios y proxies. Un comprador y un líder de equipo comprador añaden los suyos, y comprueban, editan y
+eliminan solo los que añadieron.
+
+## Dominios
+
+Sus propios dominios son necesarios para los enlaces de tracking y los landings. Sin un dominio conectado los enlaces de
+tracking de las campañas de Facebook no funcionan: el enlace del anuncio pasa por su dominio, lleva al landing y de ahí al
+bot.
+
+Cada dominio se conecta en uno de dos modos. La elección depende de dónde tiene el DNS.
+
+<Columns cols={2}>
+  <Card title="Manual (CNAME)" icon="wrench">
+    Usted crea el registro CNAME en su propio proveedor de DNS. BotFlow comprueba el registro y activa el dominio. Si delante del dominio hay un proxy o CDN propio distinto de Cloudflare, BotFlow ve la dirección del proxy en lugar de la del visitante, y el país del clic, los clics únicos, Proxy / VPN y los datos que se envían a Facebook CAPI dejan de ser exactos.
+  </Card>
+  <Card title="CF API" icon="cloud">
+    BotFlow crea el registro en su Cloudflare mediante el token de API, y para un dominio raíz nuevo también la zona. El modo SSL cambia solo para este dominio, BotFlow no toca los demás sitios de la zona. El token se conecta una sola vez en «Configuración → Cloudflare».
+  </Card>
+</Columns>
+
+### Cómo conectar un dominio
+
+<Steps>
+  <Step title="Agregue el dominio" icon="globe">
+    Pulse «Agregar dominio», introduzca un dominio raíz (por ejemplo, `example.com`) o un subdominio (`track.example.com`) y elija el modo. El modo CF API está disponible solo cuando hay un token de API de Cloudflare conectado. Si el dominio raíz ya tiene registros A, AAAA o CNAME (por ejemplo, funciona un sitio web), BotFlow no los toca y no agrega el dominio: use un subdominio, por ejemplo `track.example.com`.
+  </Step>
+  <Step title="Configure el DNS" icon="server">
+    En el modo **Manual** expanda la fila del dominio: el panel muestra el registro CNAME exacto con los campos Source, Type y Target. Créelo en su proveedor de DNS. En el modo **CF API** BotFlow crea el registro por sí mismo. Si el dominio raíz todavía no está en su Cloudflare, BotFlow crea una zona para él, y el panel muestra los servidores NS que hay que poner en el registrador del dominio.
+    <Warning>
+      Mientras no cambie los NS, Cloudflare no conoce los registros de este dominio. Si en el dominio ya funcionan un sitio web o el correo, traslade sus registros a Cloudflare antes de cambiar los NS. Desactive DNSSEC en el registrador antes de cambiar los NS.
+    </Warning>
+  </Step>
+  <Step title="Espere el estado «Activo»" icon="circle-check">
+    En el modo **CF API** BotFlow comprueba por sí mismo que el dominio se abre y lo pasa al estado «Activo», normalmente en unos minutos. Si el dominio no se abre, la fila muestra el motivo y qué hacer. En el modo **Manual** pulse «Comprobar» después de crear el CNAME. Un CNAME se propaga en 5-15 minutos, mientras que cambiar los servidores NS en un registrador puede llevar de unos minutos a un día.
+  </Step>
+</Steps>
+
+### Estados de un dominio
+
+Cada dominio tiene uno de cinco estados.
+
+| Estado | Qué significa |
+|---|---|
+| **Activo** | El dominio está configurado y listo para servir enlaces de tracking. |
+| **Esperando DNS** | El dominio espera el cambio de NS en el registrador (una zona nueva en el modo CF API) o el registro CNAME (modo Manual). BotFlow comprueba los NS cada 10 minutos; en el modo Manual pulse «Comprobar» después de crear el CNAME. |
+| **Comprobando** | El registro está creado y BotFlow comprueba que el dominio se abre. Si algo lo impide, la fila muestra el motivo. |
+| **Error** | El dominio no se abre. Expanda la fila para ver el motivo y qué hacer, corríjalo y pulse «Comprobar». |
+| **Eliminando** | El dominio se está desvinculando y BotFlow elimina su registro en su Cloudflare. |
+
+El botón «Comprobar» está en los dominios y subdominios con los estados «Esperando DNS», «Comprobando» y «Error». Si un
+subdominio tiene un error, su dominio raíz muestra en la lista la marca «Problema en un subdominio».
+
+<Info>
+  Los subdominios se agrupan bajo su dominio raíz. Expanda la fila de la raíz para ver los subdominios, sus estados, los
+  motivos y las instrucciones de DNS.
+</Info>
+
+### Motivos en la fila del dominio
+
+| Qué muestra la fila | Qué hacer |
+|---|---|
+| Error 525 | Cloudflare no pudo establecer una conexión segura con el servidor de BotFlow. Añada al token el permiso `Zone / Config Rules / Edit` y pulse «Comprobar»: el modo SSL cambiará solo para este dominio. |
+| Error 526 | La zona está en el modo SSL «Full (strict)». Añada al token el permiso `Zone / Config Rules / Edit` y pulse «Comprobar»: los demás sitios de la zona no cambian. |
+| Cloudflare muestra una verificación | Están activados «Bot Fight Mode» o «Under Attack Mode». En el navegador integrado de Facebook o Instagram pueden no superar la verificación. Desactívelos para la zona o use un dominio aparte para el tracking. |
+| Cloudflare todavía está emitiendo el certificado | Para una zona nueva el certificado (Universal SSL) se emite en un plazo de 15 minutos a un día. No hace falta hacer nada. |
+| Error de certificado en un subdominio de segundo nivel | El certificado gratuito de Cloudflare cubre solo el dominio raíz y los subdominios de primer nivel. Use un subdominio como `track.example.com`. |
+| Al token le falta un permiso | Añada al mismo token el permiso que nombra la fila y pulse «Comprobar». Cómo hacerlo se describe abajo, en «Cómo añadir un permiso a un token conectado». |
+| Están ocupadas todas las Configuration Rules | En el plan Free son 10. Elimine las que no necesite en Rules → Configuration Rules y pulse «Comprobar». |
+| La zona ya tiene un registro | Otro registro ocupa el nombre. Elimínelo en Cloudflare o elija otro nombre. |
+| La regla de BotFlow se cambió | La regla de BotFlow para el dominio se cambió en «Rules → Configuration Rules». Restáurela o elimínela y pulse «Comprobar». |
+| En 72 horas el dominio no pasó a los NS de Cloudflare | Revise los NS en el registrador y pulse «Comprobar». |
+
+La sección «Configuración» solo está abierta al propietario y a los administradores de la empresa. Por eso, en lugar de
+las instrucciones, un comprador y un líder de equipo comprador ven una petición de dirigirse al propietario o a un
+administrador de la empresa: en la fila del dominio cuando el token de Cloudflare necesita conectarse o un permiso nuevo o
+hay que cambiar las Configuration Rules de la zona, en los mensajes de error del token y de sus permisos, y en la ventana
+para agregar un dominio cuando Cloudflare no está conectado.
+
+<Warning>
+  Un dominio no se puede desvincular mientras se usa en una campaña o en un landing o mientras tiene subdominios conectados.
+  Pase primero la campaña a otro dominio o elimine los subdominios. En el modo **Manual**, después de desvincularlo, elimine
+  el registro CNAME en su DNS a mano. En el modo **CF API** BotFlow elimina por sí mismo el registro y la regla que creó en
+  su Cloudflare; si no lo consigue, el panel le indica qué eliminar a mano.
+</Warning>
+
+<Warning>
+  No active en el dominio de tracking la caché de la página entera («Cache Everything» en Cloudflare): en cualquier
+  campaña de Facebook con landing, visitantes distintos recibirían la misma página con el mismo ID de clic, y las
+  visitas al landing y los clics en el botón se contarían mal. Una regla que sobrescribe el Edge TTL guarda la página
+  en caché aunque BotFlow pida no guardarla.
+</Warning>
+
+## Token de API de Cloudflare
+
+El modo CF API crea zonas y registros DNS en su cuenta de Cloudflare automáticamente, para que usted no escriba cada registro
+a mano. Para eso conecte una sola vez un token de API con permisos limitados en «Configuración → Cloudflare».
+
+<Steps>
+  <Step title="Cree el token" icon="key">
+    Abra `dash.cloudflare.com/profile/api-tokens`, pulse **Create Token** y elija **Custom token**.
+  </Step>
+  <Step title="Otorgue los permisos" icon="shield-check">
+    El token necesita estos permisos:
+    <br />• `Zone / Zone / Read`
+    <br />• `Zone / Zone / Edit`
+    <br />• `Zone / DNS / Edit`
+    <br />• `Zone / Config Rules / Edit`
+    <br />• `Zone / Zone Settings / Read`
+    <br />En Account Resources elija `Include / All accounts`, y en Zone Resources `Include / All zones`.
+  </Step>
+  <Step title="Pegue el token" icon="link">
+    Copie el token y péguelo en el campo de la página de la integración. Pulse «Conectar». El token se usa solo para gestionar sus dominios y no se vuelve a mostrar.
+  </Step>
+</Steps>
+
+Una vez conectado, la página muestra el estado del token y la hora de la última comprobación, y la lista de permisos queda en
+el bloque «Qué permisos necesita el token». El botón «Probar conexión» vuelve a verificar el token, y «Desconectar» quita la
+integración.
+
+### Cómo añadir un permiso a un token conectado
+
+A un token creado con la lista de permisos anterior le puede faltar `Zone / Config Rules / Edit`. No hace falta volver a
+conectar el token:
+
+<Steps>
+  <Step title="Abra el token" icon="key">
+    En Cloudflare abra My Profile → API Tokens (`dash.cloudflare.com/profile/api-tokens`) y pulse **Edit** junto al
+    token.
+  </Step>
+  <Step title="Añada el permiso" icon="shield-check">
+    Añada una línea con el permiso que falta y guarde el token.
+  </Step>
+  <Step title="Compruebe el dominio" icon="circle-check">
+    En BotFlow pulse «Comprobar» en el dominio.
+  </Step>
+</Steps>
+
+| Estado del token | Qué significa |
+|---|---|
+| **Activo** | El token es válido y los dominios en modo CF API se gestionan automáticamente. Si al token le falta un permiso, el estado no cambia: el motivo se ve en la fila del dominio. |
+| **No válido** | El token guardado no se puede leer. Pulse «Desconectar» y vuelva a conectar el token. |
+| **Token revocado** | Cloudflare desactivó este token, por ejemplo porque se eliminó en Cloudflare. Pulse «Desconectar» y conecte uno nuevo. |
+
+<Note>
+  Se conecta un token de API de Cloudflare por empresa. Si lo desconecta, los dominios ya creados en modo CF API dejan de
+  gestionarse por la API pero se quedan en su cuenta de Cloudflare.
+</Note>
+
+## Ajustes de la zona de Cloudflare que estorban al tracking
+
+Algunos ajustes de la zona en Cloudflare estorban a los enlaces de tracking. Los nombres se dan tal como aparecen en el panel
+de Cloudflare; el menú del panel cambia de vez en cuando, así que lo más fácil es encontrar el ajuste con la búsqueda del
+panel.
+
+- **«Bot Fight Mode» y «Under Attack Mode»** muestran a los visitantes una verificación. En el navegador integrado de
+  Facebook o Instagram pueden no superarla. Active «Under Attack Mode» solo mientras dure un ataque.
+- **Caché.** Para un dominio de tracking hay que desactivar la caché: «Cache Everything» en Page Rules y las reglas de
+  Cache Rules. De lo contrario, visitantes distintos pueden recibir la misma respuesta.
+- **«Rocket Loader»** retrasa la carga de los scripts de la página y puede romper un landing. Para un dominio de tracking
+  es mejor desactivarlo.
+- **Subdominios de segundo nivel**, por ejemplo `a.track.example.com`. El certificado gratuito de Cloudflare (Universal SSL)
+  no los cubre, y el navegador muestra un error de certificado. Use subdominios de primer nivel, por ejemplo
+  `track.example.com`.
+- **El registro y la regla de BotFlow.** En el modo CF API BotFlow crea en la zona el registro CNAME del dominio y una regla
+  en Rules → Configuration Rules; su descripción empieza por «BotFlow tracking domain». No los elimine ni los cambie, o el
+  dominio dejará de abrirse.
+
+## Proxies
+
+La Facebook Conversions API (CAPI) no acepta eventos enviados desde direcciones de servidor. Para que los eventos de
+conversión lleguen a Facebook, la plataforma los envía a través de su proxy. Un proxy lo necesitan solo las campañas con la
+fuente Facebook Ads.
+
+### Cómo agregar un proxy
+
+Pulse «Agregar» y rellene los campos.
+
+<Columns cols={2}>
+  <Card title="Nombre" icon="tag">
+    Un nombre claro con el que reconocerá el proxy en la lista. Por ejemplo, `DE residential #1`.
+  </Card>
+  <Card title="Tipo" icon="network-wired">
+    `HTTP / HTTPS` o `SOCKS5`.
+  </Card>
+  <Card title="Host y puerto" icon="server">
+    La dirección del proxy y un puerto de 1 a 65535.
+  </Card>
+  <Card title="Login y contraseña" icon="lock">
+    Opcionales. Rellénelos si el proxy exige autorización.
+  </Card>
+</Columns>
+
+### Comprobar un proxy
+
+El botón de comprobación de la fila de un proxy envía una petición de prueba y muestra el resultado. Por él se ve que el
+proxy funciona antes de lanzar una campaña.
+
+| Estado | Qué significa |
+|---|---|
+| **OK** | El proxy respondió, y se muestra la latencia en milisegundos. |
+| **Timeout** | El proxy no respondió a tiempo. |
+| **No funciona** | El proxy devolvió un error o no está disponible. El texto del error se ve en la fila. |
+| **Sin comprobar** | La comprobación todavía no se ejecutó. |
+
+<Tip>
+  Un proxy se puede reutilizar en varias campañas de Facebook. El proxy se elige en el paso «Tracking» al crear una campaña,
+  junto al dominio y al FB Pixel. Más sobre campañas en [Tracker: descripción general](/es/tracker).
+</Tip>
+
+<Info>
+  Un proxy deshabilitado se marca en la lista y no se usa para enviar. La lista se filtra por estado, y la búsqueda va por
+  nombre o host.
+</Info>
+
+## Qué sigue
+
+<Columns cols={2}>
+  <Card title="Tracker: descripción general" icon="chart-line" href="/es/tracker">
+    Clics, conversiones, métricas de tráfico y creación de campañas de Facebook.
+  </Card>
+  <Card title="Postbacks y afiliados" icon="arrows-rotate" href="/es/postbacks">
+    Recepción de eventos de las redes de afiliados y su paso a Facebook CAPI.
+  </Card>
+  <Card title="Landings" icon="browser" href="/es/landings">
+    Clones de Telegram y landings «HTML personalizado» para el tráfico de Facebook.
+  </Card>
+  <Card title="Equipo y configuración" icon="users" href="/es/settings">
+    Roles, acceso al tracker y conexión de Cloudflare.
+  </Card>
+</Columns>
